@@ -350,6 +350,25 @@ Content-Type: text/turtle
 Content-Length: 0
 Date: Sun, 05 Aug 2018 21:51:08 GMT
 ```
-# Add information to our Contractor case
+## PATCH
+`PATCH` is another alternative that can be used to update a resource. It follows the same strategy that the `PUT` method, using the `Etag` and `If-Match` headers, but `PATCH` submits an RDF-patch instead of an RDF file. In other words, `PATCH` allows to add or remove triples without the need to resend all the triples. This means that the information sent within the requests correspond only to adding/deleting operations rather than a complete RDF file with modifications.
 
-Let's set a goal.
+`PATCH` requires the header `Accept-Patch` in order to define the format file to be used in the request. Currently, Apache Marmotta only supports RDF-patch (`MIME Type: application/rdf-patch`). A complete description of this file format, its syntaxis and features can be accessed on the working draft of its [specification](https://afs.github.io/rdf-patch/).
+
+Back to our example, let's suppose we want to replace the title of our Case. This action can be split into two RDF-patch operations. Delete the old title triple and add a new one with the correct title.
+
+```
+@prefix hslynk: <http://hslynk.com/ontologies/case-management/> .
+@prefix dct:  <http://purl.org/dc/terms/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+
+D <http://localhost:8080/ldp/Contractor> dct:title "Contract personal with the skills for Case Management."^^xsd:string .
+A <http://localhost:8080/ldp/Contractor> dct:title "Contract personal with the skills for Case Management."^^xsd:string .
+```
+
+Notice that due the Marmotta's implementation of RDF-patch it is not possible to use the diamond operator `<>`, it is mandatory to use the complete URI of the resources.
+
+
+# Using the Case Management Ontology
+
+Now that we are experts on LDP, let's keep adding infortion to our Case Contractor. Let's start setting a goal.
