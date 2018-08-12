@@ -4,11 +4,11 @@
 
 The LDP functionalities live in Apache Marmotta under `/ldp`. If you need more information, you can jump at the official [documentation](http://marmotta.apache.org/platform/ldp-module.html).
 
-This tutorial will walk you through the functionalities that Apache Marmotta provides for LDP. Also, take a look to some [examples](https://www.w3.org/TR/ldp-primer/) provided by the W3C. 
+This tutorial will walk you through the functionalities that Apache Marmotta provides for LDP. Also, take a look at some [examples](https://www.w3.org/TR/ldp-primer/) provided by the W3C. 
 
 > In this tutorial, you can copy and paste the data and commands, but you can [download](https://ufile.io/9u9mg) the data folder if you want.
 
-> We will use the Case Management ontology for the examples provided. Go ahead and take a look to the ontology [here](https://github.com/hserv/entity-tracking/wiki).
+> We will use the Case Management ontology for the examples provided. Go ahead and take a look at the ontology [here](https://github.com/hserv/entity-tracking/wiki).
 
 # LDP Operations 
 
@@ -64,7 +64,7 @@ So, we can store not only RDF in Apache Marmotta. So let's add our company pictu
 
 ![logo.png](http://www.servinglynk.com/images/TopLogo.png)
 
-As before, we specify the file format, and suggest a name for URI (_hslyn logo_).
+As before, we specify the file format and suggest a name for URI (_hslyn logo_).
 ```sh
 curl -iX POST -H "Content-Type: image/png" \
      -H "Slug: hslynk logo" \
@@ -91,7 +91,7 @@ Date: Sun, 05 Aug 2018 21:03:58 GMT
 ```
 
 #### Interaction Model
-By default, LDP creates a container (_LDPC_) that accepts (_POST_) new resources. However, you can create a a resource LDPR (default for LDP-NR) if you don’t want to accept new resources. To do so, you can specify the type while creating resources, just add a `Link` header while creating.
+By default, LDP creates a container (_LDPC_) that accepts (_POST_) new resources. However, you can create a resource LDPR (default for LDP-NR) if you don’t want to accept new resources. To do so, you can specify the type while creating resources, just add a `Link` header while creating.
 ```
  -H 'Link: <http://www.w3.org/ns/ldp#Resource>; rel="type"'
 ```
@@ -142,7 +142,7 @@ parent:Contractor a ldp:Resource , ldp:RDFSource , ldp:Container , ldp:BasicCont
 	dcterms:title "Contract personal with the skills for Case Management."^^xsd:string 
 ```
 
-Wait a moment... That is a lot of information! Why did LDP returned `ldp` types in the RDF (information of the container). By default, when reading, LDP returns all data, but you can retrieve only the content of the resource by providing the `Prefer` header.
+Wait a moment... That is a lot of information! Why did LDP return `ldp` types in the RDF (information of the container)? By default, when reading, LDP returns all data, but you can retrieve only the content of the resource by providing the `Prefer` header.
 
 So, now let's only retrieve the information that we need:
 ```
@@ -374,7 +374,7 @@ curl -iX PATCH -H "Content-Type: application/rdf-patch" \
      -d @hs/case_edit.rdfp http://localhost:8080/ldp/Contractor
 ```
 
-And that's all, we have updated our Contractor case, and we get a response as follows:
+And that's all, we have updated our Contractor case title, and we will get a response as follows:
 * **Result**
 ```
 HTTP/1.1 204 No Content
@@ -394,4 +394,12 @@ Date: Sun, 12 Aug 2018 23:00:11 GMT
 
 # Using the Case Management Ontology
 
-Now that we are experts on LDP, let's keep adding infortion to our Case Contractor. Let's start setting a goal.
+Now that we are experts on LDP, let's keep adding information to our Case Contractor. Let's start setting a goal.
+
+```
+
+```
+Next, let's add a plan to our goal.
+
+
+# Using the Service Transactions Ontology
