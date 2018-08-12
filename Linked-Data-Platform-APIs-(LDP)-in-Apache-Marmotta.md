@@ -355,18 +355,41 @@ Date: Sun, 05 Aug 2018 21:51:08 GMT
 
 `PATCH` requires the header `Accept-Patch` in order to define the format file to be used in the request. Currently, Apache Marmotta only supports RDF-patch (`MIME Type: application/rdf-patch`). A complete description of this file format, its syntaxis and features can be accessed on the working draft of its [specification](https://afs.github.io/rdf-patch/).
 
-Back to our example, let's suppose we want to replace the title of our Case. This action can be split into two RDF-patch operations. Delete the old title triple and add a new one with the correct title.
+Back to our example, let's suppose we want to replace the title of our Case. This action can be split into two RDF-patch operations. Delete the old title triple and add a new one with the correct title. So, in the file `case_edit.rdfp`, we delete (`D`) the triple with the title `Contract personal with the skills for Case Management.`, and add the triple with the title `Contract personal with the skills for Case Management. This is a primordial task.`.
 
+* **Data** (`hs/case_edit.rdfp`)
 ```
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 @prefix hslynk: <http://hslynk.com/ontologies/case-management/> .
 @prefix dct:  <http://purl.org/dc/terms/> .
 @prefix foaf: <http://xmlns.com/foaf/0.1/> .
 
 D <http://localhost:8080/ldp/Contractor> dct:title "Contract personal with the skills for Case Management."^^xsd:string .
-A <http://localhost:8080/ldp/Contractor> dct:title "Contract personal with the skills for Case Management."^^xsd:string .
+A <http://localhost:8080/ldp/Contractor> dct:title "Contract personal with the skills for Case Management. This is a primordial task."^^xsd:string .
+```
+And to update the title triple in the Marmotta triplestore, we just have to look for the `ETag` (e.g. `ETag` = `1534114207000`) number and send a `PATCH` request as follows:
+```
+curl -iX PATCH -H "Content-Type: application/rdf-patch" \                                         
+     -H 'If-Match: W/"1534114207000"' \
+     -d @hs/case_edit.rdfp http://localhost:8080/ldp/Contractor
 ```
 
-Notice that due the Marmotta's implementation of RDF-patch it is not possible to use the diamond operator `<>`, it is mandatory to use the complete URI of the resources.
+And that's all, we have updated our Contractor case, and we get a response as follows:
+* **Result**
+```
+HTTP/1.1 204 No Content
+Server: Apache Marmotta/3.4.0 (build 0)
+ETag: W/"1534114802000"
+Last-Modified: Sun, 12 Aug 2018 23:00:02 GMT
+Link: <http://wiki.apache.org/marmotta/LDPImplementationReport/2014-09-16>; rel="http://www.w3.org/ns/ldp#constrainedBy"
+Link: <http://www.w3.org/ns/ldp#Resource>; rel="type"
+Link: <http://www.w3.org/ns/ldp#RDFSource>; rel="type"
+Link: <http://www.w3.org/ns/ldp#Container>; rel="type"
+Link: <http://www.w3.org/ns/ldp#BasicContainer>; rel="type"
+Date: Sun, 12 Aug 2018 23:00:11 GMT
+```
+
+> Notice that due the Marmotta's implementation of RDF-patch it is not possible to use the diamond operator `<>`, it is mandatory to use the complete URI of the resources.
 
 
 # Using the Case Management Ontology
