@@ -393,15 +393,55 @@ Date: Sun, 12 Aug 2018 23:00:11 GMT
 
 
 # Using the Case Management Ontology
-Okay, we have created a Case Contractor, but wait a minute we can have goals, plans, or milestones. So let's start by setting a goal for our case now that we are experts on LDP.
+Okay, we have created a Case Contractor using our [Case Management Ontology](http://www.visualdataweb.de/webvowl/#iri=https://raw.githubusercontent.com/hserv/entity-tracking/master/case-management-ontology/case-management.ttl), but wait a minute we can have goals, plans, or milestones. So let's start by setting a goal for our case now that we are experts on LDP.
 
 ```
+curl -iX POST \
+      -H "Content-Type: text/turtle" \
+      -H "Slug: Skills" \
+      --data @hs/goal.ttl http://localhost:8080/ldp/Contractor
+```
+* **Data (goal.ttl)**
+```
+@prefix hslynk: <http://hslynk.com/ontologies/case-management/> .
+@prefix dct:  <http://purl.org/dc/terms/> .
+
+<> a hslynk:Goal ;
+    dct:title "Hire people with Case Management skills."^^xsd:string .
+```
+Great! We can continue by adding a plan to our goal.
 
 ```
-Next, let's add a plan to our goal.
+curl -iX POST \
+      -H "Content-Type: text/turtle" \
+      -H "Slug: Plan" \
+      --data @hs/plan.ttl http://localhost:8080/ldp/Contractor/Skills
+```
+* **Data (plan.ttl)**
+```
+@prefix hslynk: <http://hslynk.com/ontologies/case-management/> .
+@prefix dct:  <http://purl.org/dc/terms/> .
+
+<> a hslynk:Plan ;
+    dct:title "Organize meetings to interview aspirants."^^xsd:string .
+```
 
 Finally, we will add a milestone to our plan.
+```
+curl -iX POST \
+      -H "Content-Type: text/turtle" \
+      -H "Slug: Milestone" \
+      --data @hs/plan.ttl http://localhost:8080/ldp/Contractor/Skills/Plan
+```
+* **Data (milestone.ttl)**
+```
+@prefix hslynk: <http://hslynk.com/ontologies/case-management/> .
+@prefix dct:  <http://purl.org/dc/terms/> .
 
+<> a hslynk:Milestone ;
+    dct:title "Inform interviewee about the hiring process."^^xsd:string .
+```
+Great, we have used our Services Management ontology sucessfully! 
 
 # Using the Service Transactions Ontology
 In order to continue with the LDP explanation, we are going to make use of the [Service Transactions Ontology](http://www.visualdataweb.de/webvowl/#iri=https://raw.githubusercontent.com/hserv/entity-tracking/master/service_transaction_ontology/service_transaction.ttl). Let’s first define our LDP containers.
@@ -437,7 +477,7 @@ curl -iX POST \
      -H 'Link: <http://www.w3.org/ns/ldp#Resource>; rel="type"' \
   	--data @st1.ttl http://localhost:8080/ldp/serviceTransaction
 ```
-* **Data (hs/st1.ttl):
+* **Data (hs/st1.ttl)**:
 ```
 @prefix hslynk: <http://hslynk.com/ontologies/service_transaction#> .
 @prefix ext: <http://external.org/ontologies/mock#> .
