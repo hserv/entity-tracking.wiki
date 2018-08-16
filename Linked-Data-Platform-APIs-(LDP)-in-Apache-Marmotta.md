@@ -393,13 +393,47 @@ Date: Sun, 12 Aug 2018 23:00:11 GMT
 
 
 # Using the Case Management Ontology
-
-Now that we are experts on LDP, let's keep adding information to our Case Contractor. Let's start setting a goal.
+Okay, we have created a Case Contractor, but wait a minute we can have goals, plans, or milestones. So let's start by setting a goal for our case now that we are experts on LDP.
 
 ```
 
 ```
 Next, let's add a plan to our goal.
 
+Finally, we will add a milestone to our plan.
+
 
 # Using the Service Transactions Ontology
+In order to continue with the LDP explanation, we are going to make use of the [Service Transactions Ontology](http://www.visualdataweb.de/webvowl/#iri=https://raw.githubusercontent.com/hserv/entity-tracking/master/service_transaction_ontology/service_transaction.ttl). Let’s first define our LDP containers.
+
+_In this tutorial we will create three containers based on the main classes of the ontology, however, in a real application scenario, the number and granularity of the containers should be analyzed more consciously._
+
+## ServiceTransaction
+This container handles the information of ServiceTransactions, referrals, services and siteServices. The base URI for this container is `localhost:8080/ldp/serviceTransaction`.
+
+In order to create the container, we execute the following request.
+```
+curl -iX POST \
+  	-H "Content-Type: text/turtle" \
+  	-H "Slug: serviceTransaction" \
+  	--data @hs/baseServiceTransaction.ttl http://localhost:8080/ldp
+```
+* **Data (hs/baseServiceTransaction.ttl)**
+```
+@prefix ldp: <http://www.w3.org/ns/ldp#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+ 
+<> a ldp:Container, ldp:BasicContainer ;
+	dcterms:title "Service Transations Container" ;
+	dcterms:description "This container handles the information of ServiceTransactions, referrals, services and siteServices." .
+```
+This operation should return a `201 Created response` meaning that the container was created sucessfully.
+
+Now that the container is created we can our first ServiceTransaction record. That could be perform by adding a new resource to the container as follows:
+```
+curl -iX POST \
+  	-H "Content-Type: text/turtle" \
+  	-H "Slug: st1" \
+     -H 'Link: <http://www.w3.org/ns/ldp#Resource>; rel="type"' \
+  	--data @st1.ttl http://localhost:8080/ldp/serviceTransaction
+```
