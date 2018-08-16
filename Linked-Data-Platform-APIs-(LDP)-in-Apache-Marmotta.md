@@ -437,3 +437,168 @@ curl -iX POST \
      -H 'Link: <http://www.w3.org/ns/ldp#Resource>; rel="type"' \
   	--data @st1.ttl http://localhost:8080/ldp/serviceTransaction
 ```
+* **Data (hs/st1.ttl):
+```
+@prefix hslynk: <http://hslynk.com/ontologies/service_transaction#> .
+@prefix ext: <http://external.org/ontologies/mock#> .
+ 
+<> a hsst:ServiceTransaction ;
+hslynk:dateProvided "2004-04-12T13:20:00-05:00"^^xsd:dateTimeStamp ;
+hslynk:created "2005-04-12T13:20:00-05:00"^^xsd:dateTimeStamp ;
+hslynk:dataCollectionStage "Stage A"^^xsd:string ;
+hslynk:userID "U001"^^xsd:string ;
+hslynk:providedBy ext:ExtSiteService .
+ 
+ext:ExtSiteService a hslynk:SiteService.
+```
+This operation should return a `201 Created response`.
+
+Now let’s add a new ServiceTransaction record, but this time the record has a referral relationship within its information; let's call it `st2`. The content of this record is the following:
+* **Data (hs/st2.ttl)**
+```
+@prefix hslynk: <http://hslynk.com/ontologies/service_transaction#> .
+@prefix ext: <http://external.org/ontologies/mock#> .
+ 
+<> a hslynk:ServiceTransaction ;
+   hslynk:dateProvided "2004-08-12T13:20:00-05:00"^^xsd:dateTimeStamp ;
+   hslynk:created "2007-09-12T13:20:00-05:00"^^xsd:dateTimeStamp ;
+   hslynk:dataCollectionStage "Stage C"^^xsd:string ;
+   hslynk:userID "U002"^^xsd:string ;
+   hslynk:hasReferral hsst:referra01 .
+ 
+   hslynk:referra01 a hsst:Referral ;
+   hslynk:dataCollectionStage "Stage B"^^xsd:string ;
+   hslynk:referredTo ext:service01;
+   hslynk:referredTo ext:siteService01 .
+ 
+   ext:siteService01 a hslynk:SiteService .
+   ext:service01 a hslynk:Service .
+```
+
+But wait a minute we forgot about Taxonomies, they are part of the information of a `ServiceTransaction`. No panic, we can create some resources for taxonomies on its container and then edit our `ServiceTransaction` records in order to add proper relations.
+
+## TaxonomyClass
+The creation process of a container for taxonomies is similar to what we have done before, except that the container will have the following base URI `localhost:8080/ldp/taxonomyClassification`.
+```
+curl -iX POST \
+  	-H "Content-Type: text/turtle" \
+  	-H "Slug: taxonomyClassification" \
+  	--data @hs/base_taxonomy.ttl http://localhost:8080/ldp
+```
+* **Data (hs/base_taxomomy.ttl)**
+```
+@prefix ldp: <http://www.w3.org/ns/ldp#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+ 
+<> a ldp:Container, ldp:BasicContainer ;
+	dcterms:title "Taxomonies Container" ;
+	dcterms:description "This container handles the information of taxonomies." .
+```
+Let’s create a couple of instances for the new container.
+```
+curl -iX POST \
+  	-H "Content-Type: text/turtle" \
+  	-H "Slug: t1" \
+     -H 'Link: <http://www.w3.org/ns/ldp#Resource>; rel="type"' \
+  	--data @st1.ttl http://localhost:8080/ldp/ taxonomyClassification
+```
+* **Data (hs/t1.ttl)**
+```
+@prefix hslynk: <http://hslynk.com/ontologies/service_transaction#> .
+@prefix ext: <http://external.org/ontologies/mock#> .
+ 
+<> a hslynk:TaxonomyClassification;
+   hslynk:taxonomyValue "Value 1"^^xsd:string ;
+   hslynk:hasTaxonomyName hsst:airs .
+ 
+   hslynk:airs a hslynk:TaxonomyName .
+```
+
+* **Data (hs/t2.ttl)**
+```
+@prefix hslynk: <http://hslynk.com/ontologies/service_transaction#> .
+@prefix ext: <http://external.org/ontologies/mock#> .
+ 
+<> a hslynk:TaxonomyClassification;
+   hslynk:taxonomyValue "Value 2"^^xsd:string ;
+   hslynk:hasTaxonomyName hslynk:open_eligibility .
+ 
+   hslynk:open_eligibility a hslynk:TaxonomyName .
+```
+Back to the `ServiceTransaction` container, we have to add a taxonomy to our instances. In order to modify the resources, we can use a `PATCH` requests. Let’s begin by completing the information of our first `ServiceTransaction` (`http://localhost:8080/ldp/serviceTransaction/st1`). But first, we need to know its `Etag` value in order to execute the `PATCH`. To obtain that value we can simply run an HTTP HEAD on the URI which should give us a response similar to this.
+```
+Accept-Patch:  application/rdf-patch
+Allow:  PATCH, GET, DELETE, OPTIONS, PUT, HEAD
+Cache-Control:  private
+Content-Length:  0
+Content-Type:  text/turtle
+Date:  Mon, 13 Aug 2018 18:00:21 GMT
+ETag:  W/"1534178607000"
+Expires:  Wed, 31 Dec 1969 19:00:00 ECT
+Last-Modified:  Mon, 13 Aug 2018 16:43:27 GMT
+Link:  <http://wiki.apache.org/marmotta/LDPImplementationReport/2014-09-16>; rel="http://www.w3.org/ns/ldp#constrainedBy", <http://www.w3.org/ns/ldp#Resource>; rel="type", <http://www.w3.org/ns/ldp#RDFSource>; rel="type"
+Server:  Apache Marmotta/3.4.0 (build 0)
+```
+Now we know the Etag and we can proceed to add a new relation between the `ServiceTrasaction` and `TaxonomyClassification`.
+```
+curl -iX PATCH -H "Content-Type: application/rdf-patch" \                                     	
+ 	-H 'If-Match: W/"1534178607000"' \
+ 	-d @addTaxonomy.rdfp http://localhost:8080/ldp/serviceTransaction/st1
+```
+* **Data (hs/addTaxonomy.rdfp)**
+```
+@prefix hsst: <http://hslynk.com/ontologies/service_transaction#> .
+ 
+A <http://localhost:8080/ldp/serviceTransaction/st1> hsst:hasTaxonomyClassification <http://localhost:8080/ldp/taxonomyClassification/t1>
+```
+
+## NeedIdentification
+Finally, we can create instances for our final container NeedIdentification. The base URI defined for this container is ‘localhost:8080/ldp/NeedIdentification’. And we can create the LDP container repeating the POST request described before with the next turtle file.
+
+```
+@prefix ldp: <http://www.w3.org/ns/ldp#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+ 
+<> a ldp:Container, ldp:BasicContainer ;
+	dcterms:title "NeedIdentification Container" ;
+	dcterms:description "This container handles the information of NeedIdentifications."
+```
+
+With the container ready we should proceed to populate it with an instance. To do so, we can POST the next turtle file to the container in a similar way to the containers described above.
+```
+@prefix hslynk: <http://hslynk.com/ontologies/service_transaction#> .
+@prefix ext: <http://external.org/ontologies/mock#> .
+ 
+ 
+<> a hslynk:NeedIdentification ;
+   hslynk:dataCollectionStage "Stage A"^^xsd:string ;
+   hslynk:userID "U001"^^xsd:string ;
+   hslynk:hasTaxonomyClassification <http://localhost:8080/ldp/taxonomyClassification/t1> ;
+   hslynk:hasServiceTransaction <http://localhost:8080/ldp/serviceTransaction/st1> ;
+   hslynk:hasNeedStatusValue hsst:in_progress .
+ 
+   hslynk:status_ni1 a hsst:NeedStatus ;
+   hslynk:dateEffective "03/03/2018"^^xsd:string ;
+   hslynk:userID "03/03/2018"^^xsd:string ;
+   hslynk:created "01/03/2018"^^xsd:string ;
+   hslynk:hasNeedStatusValue hslynk:in_progress .
+```
+
+
+Wrapping up, we have divided the `ServiceTransaction ontology` into three LDP containers which can effectively handle the resources and instances of the ontology. Moreover, the operations required for creating the containers, populate them with resources and edit them if necessary are exemplified. As a final result of the implementation of this specific case, we have deployed the following LDP APIS.
+
+|                       Path                      | Method |                         Description                        |
+|:-----------------------------------------------:|:------:|:----------------------------------------------------------:|
+| `localhost:8080/ldp/ serviceTransaction/{ID}`     | GET    | Obtain information related with a Service Transaction.     |
+|                                                 | DELETE | Delete a Service Transaction.                              |
+|                                                 | PATCH  | Update information of a Service Transaction.               |
+|                                                 | POST   | Add a new Service Transaction record.                      |
+| `localhost:8080/ldp/ taxonomyClassification/{ID}` | GET    | Obtain information related with a Taxonomy Classification. |
+|                                                 | DELETE | Delete a Taxonomy Classification.                          |
+|                                                 | PATCH  | Update information of a Taxonomy Classification.           |
+|                                                 | POST   | Add a new Taxonomy Classification record.                  |
+| `localhost:8080/ldp/ NeedIdentification/{ID}`     | GET    | Obtain information related with a NeedIdentification.      |
+|                                                 | DELETE | Delete a NeedIdentification.                               |
+|                                                 | PATCH  | Update information of a NeedIdentification.                |
+|                                                 | POST   | Add a new NeedIdentification record.                       |
+> Only the most used methods are showed, there are plenty more methods such HEAD, OPTIONS, PUT.
