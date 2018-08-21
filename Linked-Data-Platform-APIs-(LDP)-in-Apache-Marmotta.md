@@ -1,5 +1,7 @@
 # LDP in Apache Marmotta
 
+Note: this describes usage of LDP in the HSLynk platform.  This [document](https://github.com/servinglynk/hslynk-open-source-docs/wiki/Apache-Marmotta-Deployment-Within-HSLynk) describes LDP's Apache Marmotta implementation within HSLynk.  
+  
 [Apache Marmotta 3.4.0](http://marmotta.apache.org/) supports [LDP](https://www.w3.org/TR/ldp/) (_Linked Data Platform_) with the restriction that only supports a Basic Container (_LDP-BC_). LDP writes and reads RDF using HTTP methods (i.e. _GET, POST, PUT, DELETE_). In addition, LDP supports resources (_LDPR_) that contain RDF (_LDP-RS_) or non-RDF resources (_LDP-NR_) such as binary sources.
 
 The LDP functionalities live in Apache Marmotta under `/ldp`. If you need more information, you can jump at the official [documentation](http://marmotta.apache.org/platform/ldp-module.html).
