@@ -64,7 +64,7 @@ So, we can store not only RDF in Apache Marmotta. So let's add our company pictu
 
 ![logo.png](http://www.servinglynk.com/images/TopLogo.png)
 
-As before, we specify the file format and suggest a name for URI (_hslyn logo_).
+As before, we specify the file format and suggest a name for URI (_hslynk logo_).
 ```sh
 curl -iX POST -H "Content-Type: image/png" \
      -H "Slug: hslynk logo" \
