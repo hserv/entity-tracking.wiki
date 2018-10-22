@@ -22,7 +22,7 @@ We will use the _Case Management_ ontology and _Service Transactions_ ontology f
 ### LDP-RS
 LDP-RS is a resource that is represented as RDF only. In order to create a resource in Apache Marmotta, we could make a `POST` to the `/ldp` service. 
 
-Let's create a Case Management. First, we define our case management as follows.
+Let's create a Case. Case is already defined in the Case Management vocabulary as follows.
 
 * **Data** (`https://raw.githubusercontent.com/hserv/entity-tracking/master/case-management-ontology/case-management.ttl`)
 ```
@@ -45,7 +45,7 @@ Once defined the RDF data, we tell the service that the RDF we are trying to sto
 
 > The `Slug` header suggests LDP how to create the URI for the resource. 
 
-Congrats, we have successfully created our Case Management. Now, the `Contractor` case lives under the URI `http://localhost:8080/ldp/Contractor`.
+Congrats, we have successfully created our Case. Now, the `Case` case lives under the URI `http://localhost:8080/ldp/Case`.
 
 * **Result**
 ```
@@ -58,7 +58,7 @@ Link: <http://www.w3.org/ns/ldp#Resource>; rel="type"
 Link: <http://www.w3.org/ns/ldp#RDFSource>; rel="type"
 Link: <http://www.w3.org/ns/ldp#Container>; rel="type"
 Link: <http://www.w3.org/ns/ldp#BasicContainer>; rel="type"
-Location: http://localhost:8080/ldp/Contractor
+Location: http://localhost:8080/ldp/Case
 Content-Length: 0
 Date: Sun, 05 Aug 2018 20:50:51 GMT
 ```
@@ -66,18 +66,16 @@ Date: Sun, 05 Aug 2018 20:50:51 GMT
 ### LDP-NR
 LDP-NR are those resources that are not RDF. These data can vary from binary data to images or text files. 
 
-So, we can store not only RDF in Apache Marmotta. So let's add our company picture to our _contractor_ case. 
-* **Data** (_hs/logo.png_)
+So, we can store not only RDF in Apache Marmotta. So let's add a client document image to our _Case_. 
+* **Data** (_case-management/ed-smith-utility_bill.png_)
 
-![logo.png](http://www.servinglynk.com/images/TopLogo.png)
-
-As before, we specify the file format and suggest a name for URI (_hslynk logo_).
+As before, we specify the file format and suggest a name for URI (_ed-smith-utility-bill_).
 ```sh
 curl -iX POST -H "Content-Type: image/png" \
-     -H "Slug: hslynk logo" \
-     --data-binary @hs/logo.png http://localhost:8080/ldp/Contractor
+     -H "Slug: Ed Smith's proof of residence" \
+     --data-binary @case-management/ed-utility-bill.png http://localhost:8080/ldp/Case
 ```
-That's all, we have added our logo to the LDP container.
+That's all, we have added our utility bill image to the LDP container.
 * **Result**
 ```
 HTTP/1.1 100 Continue
@@ -91,8 +89,8 @@ Link: <http://www.w3.org/ns/ldp#Resource>; rel="type"
 Link: <http://www.w3.org/ns/ldp#RDFSource>; rel="type"
 Link: <http://www.w3.org/ns/ldp#Container>; rel="type"
 Link: <http://www.w3.org/ns/ldp#BasicContainer>; rel="type"
-Link: <http://localhost:8080/ldp/Contractor/hslynk-logo>; rel="describedby"; anchor="http://localhost:8080/ldp/Contractor/hslynk-logo.png"
-Location: http://localhost:8080/ldp/Contractor/hslynk-logo.png
+Link: <http://devinternal.hslynk.com:20901/ldp/Case/ed-smith-utility-bill>; rel="describedby"; anchor="http://devinternal.hslynk.com:20901/ldp/Case/ed-smith-utility-bill.png"
+Location: http://devinternal.hslynk.com:20901/ldp/Case/ed-smith-utility-bill.png
 Content-Length: 0
 Date: Sun, 05 Aug 2018 21:03:58 GMT
 ```
