@@ -20,13 +20,14 @@ LDP-RS is a resource that is represented as RDF only. In order to create a resou
 
 Let's create a Case Management. First, we define our case management as follows.
 
-* **Data** (`hs/case.ttl`)
+* **Data** (`https://raw.githubusercontent.com/hserv/entity-tracking/master/case-management-ontology/case-management.ttl`)
 ```
-@prefix hslynk: <http://hslynk.com/ontologies/case-management/> .
+@prefix case-management: <https://raw.githubusercontent.com/hserv/entity-tracking/master/case-management-ontology/case-management.ttl> .
 @prefix dct:  <http://purl.org/dc/terms/> .
 
-<> a hslynk:Case ;
-    dct:title "Contract personal with the skills for Case Management."^^xsd:string .
+<> a case-management:Case ;
+    dct:title "Case."^^xsd:string . 
+    dct:description "A collection of plans and actions to serve a client." .
 ```
 
 Once defined the RDF data, we tell the service that the RDF we are trying to store has the format `text/turtle`, and later we suggest to LDP how to create the URI with the `Slug` header (in this case _Contractor_)
