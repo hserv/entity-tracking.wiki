@@ -104,10 +104,10 @@ By default, LDP creates a container (_LDPC_) that accepts (_POST_) new resources
 ## Read
 For reading the content of a resource, you can make a `HTTP GET` to the resource you are looking for. 
 
-Let's read our contractor `Case` resource.
+Let's read our `Case` resource.
 
 ```
-curl -i -H "Accept: text/turtle" http://localhost:8080/ldp/Contractor
+curl -i -H "Accept: text/turtle" http://devinternal.hslynk.com:20901/ldp/Case
 ```
 > **Note:** You need to provide a supported format in the `Accept` header.
 
@@ -135,16 +135,18 @@ Date: Sun, 05 Aug 2018 21:08:32 GMT
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix parent: <http://localhost:8080/ldp/> .
-@prefix child: <http://localhost:8080/ldp/Contractor/> .
-@prefix this: <http://localhost:8080/ldp/Contractor#> .
+@prefix child: <http://localhost:8080/ldp/Case/> .
+@prefix this: <http://localhost:8080/ldp/Case#> .
 
-parent:Contractor a ldp:Resource , ldp:RDFSource , ldp:Container , ldp:BasicContainer ;
+parent:Case a ldp:Resource , ldp:RDFSource , ldp:Container , ldp:BasicContainer ;
 	ldp:interactionModel ldp:Container ;
 	dcterms:created "2018-08-05T15:50:51.000-05:00"^^xsd:dateTime ;
 	dcterms:modified "2018-08-05T16:03:58.000-05:00"^^xsd:dateTime ;
-	ldp:contains child:hslynk-logo.png ;
-	a <http://hslynk.com/ontologies/case-management/Case> ;
-	dcterms:title "Contract personal with the skills for Case Management."^^xsd:string 
+	ldp:contains child:ed-smith-utility-bill.png ;
+	a <https://raw.githubusercontent.com/hserv/entity-tracking/master/case-management-ontology/case-management.ttl#Case> ;
+	dcterms:title "Case."^^xsd:string ;
+        dct:description "A collection of plans and actions to serve a client." .
+
 ```
 
 Wait a moment... That is a lot of information! Why did LDP return `ldp` types in the RDF (information of the container)? By default, when reading, LDP returns all data, but you can retrieve only the content of the resource by providing the `Prefer` header.
@@ -153,7 +155,7 @@ So, now let's only retrieve the information that we need:
 ```
 curl -i -H "Accept: text/turtle" \
      -H 'Prefer: return=representation; omit="http://www.w3.org/ns/ldp#PreferMinimalContainer http://www.w3.org/ns/ldp#PreferContainment"' \
-     http://localhost:8080/ldp/Contractor
+     http://devinternal.hslynk.com:20901/ldp/Case
 ```
 
 * **Result**
@@ -180,9 +182,9 @@ Date: Sun, 05 Aug 2018 21:11:03 GMT
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
-@prefix parent: <http://localhost:8080/ldp/> .
-@prefix child: <http://localhost:8080/ldp/Contractor/> .
-@prefix this: <http://localhost:8080/ldp/Contractor#> .
+@prefix parent: <http://devinternal.hslynk.com:20901/ldp/> .
+@prefix child: <http://devinternal.hslynk.com:20901/ldp/Case/> .
+@prefix this: <http://devinternal.hslynk.com:20901/ldp/Case#> .
 
 parent:Contractor a <http://hslynk.com/ontologies/case-management/Case> ;
 	dcterms:title "Contract personal with the skills for Case Management."^^xsd:string .
