@@ -30,16 +30,16 @@ Let's create a Case Management. First, we define our case management as follows.
 @prefix dct:  <http://purl.org/dc/terms/> .
 
 <> a case-management:Case ;
-    dct:title "Case."^^xsd:string . 
+    dct:title "Case"^^xsd:string . 
     dct:description "A collection of plans and actions to serve a client." .
 ```
 
-Once defined the RDF data, we tell the service that the RDF we are trying to store has the format `text/turtle`, and later we suggest to LDP how to create the URI with the `Slug` header (in this case _Contractor_)
+Once defined the RDF data, we tell the service that the RDF we are trying to store has the format `text/turtle`, and later we suggest to LDP how to create the URI with the `Slug` header (in this example, _Case_)
 ```
  curl -iX POST \
       -H "Content-Type: text/turtle" \
-      -H "Slug: Contractor" \
-      --data @hs/case.ttl http://localhost:8080/ldp
+      -H "Slug: Case" \
+      --data @case-management/case-management.ttl http://devinternal.hslynk.com:20901/marmotta/ldp
 ```
 > **Note:** If the format provided in the ``Content-Type`` header is not recognized, the resource will be stored as an LDP-NR.
 
