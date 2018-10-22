@@ -4,13 +4,15 @@
   
 [Apache Marmotta 3.4.0](http://marmotta.apache.org/) supports [LDP](https://www.w3.org/TR/ldp/) (_Linked Data Platform_) with the restriction that only supports a Basic Container (_LDP-BC_). LDP writes and reads RDF using HTTP methods (i.e. _GET, POST, PUT, DELETE, etc_). In addition, LDP supports resources (_LDPR_) that contain RDF (_LDP-RS_) or non-RDF resources (_LDP-NR_) such as binary sources.
 
-The LDP functionalities live in Apache Marmotta under `/ldp`. So in order to make a request to LDP, you should use the following URL `{marmotta_url}/ldp`. If you need more information, you can jump at the official [documentation](http://marmotta.apache.org/platform/ldp-module.html).
+The LDP functionalities live in Apache Marmotta under `/ldp`. So in order to make a request to LDP, you should use the following URL [`$MARMOTTA_URL/ldp`](http://devinternal.hslynk.com:20901/marmotta/ldp). If you need more information, you can jump at the official [documentation](http://marmotta.apache.org/platform/ldp-module.html).
 
 This tutorial will walk you through the functionalities that Apache Marmotta provides for LDP. Also, take a look at some [examples](https://www.w3.org/TR/ldp-primer/) provided by the W3C. 
 
 > In this tutorial, you can copy and paste the data and commands, but you can [download](https://ufile.io/9u9mg) the data folder if you want.
 
 > We will use the _Case Management_ ontology and _Service Transactions_ ontology for the examples provided. Go ahead and take a look at the ontologies [here](https://github.com/hserv/entity-tracking/wiki).
+
+> **`$MARMOTTA_URL`:** The integration of Apache Marmotta with HSLynk is being done in `http://devinternal.hslynk.com:20901/marmotta/` for development purposes.
 
 # LDP Operations 
 
