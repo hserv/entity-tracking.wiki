@@ -10,9 +10,9 @@ This tutorial will walk you through the functionalities that Apache Marmotta pro
 
 > In this tutorial, you can copy and paste the data and commands, but you can [download](https://ufile.io/9u9mg) the data folder if you want.
 
-> We will use the _Case Management_ ontology and _Service Transactions_ ontology for the examples provided. Go ahead and take a look at the ontologies [here](https://github.com/hserv/entity-tracking/wiki).
+We will use the _Case Management_ ontology and _Service Transactions_ ontology for the examples provided. Go ahead and take a look at the ontologies [here](https://github.com/hserv/entity-tracking/wiki).
 
-> **`$MARMOTTA_URL`:** The integration of Apache Marmotta with HSLynk is being done in `http://devinternal.hslynk.com:20901/marmotta/` for development purposes.
+**`$MARMOTTA_URL`:** The integration of Apache Marmotta with HSLynk is being done in `http://devinternal.hslynk.com:20901/marmotta/` for development purposes.
 
 # LDP Operations 
 
