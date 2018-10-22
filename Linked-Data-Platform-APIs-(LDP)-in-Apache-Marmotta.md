@@ -186,13 +186,15 @@ Date: Sun, 05 Aug 2018 21:11:03 GMT
 @prefix child: <http://devinternal.hslynk.com:20901/ldp/Case/> .
 @prefix this: <http://devinternal.hslynk.com:20901/ldp/Case#> .
 
-parent:Contractor a <http://hslynk.com/ontologies/case-management/Case> ;
-	dcterms:title "Contract personal with the skills for Case Management."^^xsd:string .
+parent:Case a <http://hslynk.com/ontologies/case-management/Case> ;
+    dcterms:title "Case."^^xsd:string .
+    dct:description "A collection of plans and actions to serve a client." .
+
 ```
 
 That is exactly what we were looking for, but I want also to see what content our logo has. Easy, we can also read non-RDF resources (LDP-NR) in the same way. For example:
 ```
-curl -I http://localhost:8080/ldp/Contractor/hslynk-logo.png
+curl -I http://devinternal.hslynk.com:20901/ldp/Case/ed-smith-utility-bill.png
 ```
 
 * **Result**
@@ -205,17 +207,17 @@ Last-Modified: Sun, 05 Aug 2018 21:03:58 GMT
 Link: <http://wiki.apache.org/marmotta/LDPImplementationReport/2014-09-16>; rel="http://www.w3.org/ns/ldp#constrainedBy"
 Link: <http://www.w3.org/ns/ldp#Resource>; rel="type"
 Link: <http://www.w3.org/ns/ldp#NonRDFSource>; rel="type"
-Link: <http://localhost:8080/ldp/Contractor/hslynk-logo>; rel="describedby"
-Link: <http://localhost:8080/ldp/Contractor/hslynk-logo>; rel="meta"
+Link: <http://devinternal.hslynk.com:20901/ldp/Contractor/ed-smith-utility-bill>; rel="describedby"
+Link: <http://devinternal.hslynk.com:20901/ldp/Contractor/ed-smith-utility-bill>; rel="meta"
 Content-Type: image/png
 Content-Length: 0
 Date: Sun, 05 Aug 2018 21:13:17 GMT
 ```
 As expected, we can see that our logo has a non resource (LDR-NR) type. It also has a content-length zero since we didn't store any RDF.
 
-Additionally, if we take a look to our Contractor case again, we can see that LDP added a `ldp:contains` property to our logo. This is because Marmotta cross-references an LDP-NR with its associated LDP-RS using `meta` and `content` links.
+Additionally, if we take a look to our Case again, we can see that LDP added a `ldp:contains` property to our logo. This is because Marmotta cross-references an LDP-NR with its associated LDP-RS using `meta` and `content` links.
 ```
-curl -i -H "Accept: text/turtle" http://localhost:8080/ldp/Contractor
+curl -i -H "Accept: text/turtle" http://devinternal.hslynk.com:20901/ldp/Case
 ```
 * **Result**
 ```
@@ -240,30 +242,32 @@ Date: Sun, 05 Aug 2018 21:23:18 GMT
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
-@prefix parent: <http://localhost:8080/ldp/> .
-@prefix child: <http://localhost:8080/ldp/Contractor/> .
-@prefix this: <http://localhost:8080/ldp/Contractor#> .
+@prefix parent: <http://devinternal.hslynk.com:20901/ldp/> .
+@prefix child: <http://devinternal.hslynk.com:20901/ldp/Case/> .
+@prefix this: <http://devinternal.hslynk.com:20901/ldp/Case#> .
 
 parent:Contractor a ldp:Resource , ldp:RDFSource , ldp:Container , ldp:BasicContainer ;
 	ldp:interactionModel ldp:Container ;
 	dcterms:created "2018-08-05T15:50:51.000-05:00"^^xsd:dateTime ;
 	dcterms:modified "2018-08-05T16:03:58.000-05:00"^^xsd:dateTime ;
-	ldp:contains child:hslynk-logo.png ;
+	ldp:contains child:ed-smith-utility-bill.png ;
 	a <http://hslynk.com/ontologies/case-management/Case> ;
-	dcterms:title "Contract personal with the skills for Case Management."^^xsd:string .
+	dcterms:title "Case."^^xsd:string .
+        dct:description "A collection of plans and actions to serve a client." .
+
 ```
 
 ## Update
 In order to update a resource, we need the *`ETag`* number of a resource. The `ETag` number is returned in the headers while reading or inserting a resource (_go ahead and look for the `Etag` header in the above results_). We use the `ETag` number with the `If-Match` header to update our resource.
 
-So now, let's add our logo to the contractor case. To do so, we are going to use the `foaf:depiction` property. 
-* **Data** (`hs/case_with_logo.ttl`)
+So now, let's add our utility bill to the case. To do so, we are going to use the `foaf:depiction` property. 
+* **Data** (`hs/case_with_utility_bill.ttl`)
 ```
-@prefix hslynk: <http://hslynk.com/ontologies/case-management/> .
+@prefix case-management: <http://hslynk.com/ontologies/case-management/> .
 @prefix dct:  <http://purl.org/dc/terms/> .
 @prefix foaf: <http://xmlns.com/foaf/0.1/> .
 
-<> a hslynk:Case ;
+<> a case-management:Case ;
     foaf:depiction <Contractor/hslynk-logo.png>;
     dct:title "Contract personal with the skills for Case Management."^^xsd:string .
 ```
@@ -367,7 +371,7 @@ Back to our example, let's suppose we want to replace the title of our Case. Thi
 * **Data** (`hs/case_edit.rdfp`)
 ```
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
-@prefix hslynk: <http://hslynk.com/ontologies/case-management/> .
+@prefix case-management: <http://hslynk.com/ontologies/case-management/> .
 @prefix dct:  <http://purl.org/dc/terms/> .
 @prefix foaf: <http://xmlns.com/foaf/0.1/> .
 
@@ -406,14 +410,14 @@ Okay, we have created a Case Contractor using our [Case Management Ontology](htt
 curl -iX POST \
       -H "Content-Type: text/turtle" \
       -H "Slug: Skills" \
-      --data @hs/goal.ttl http://localhost:8080/ldp/Contractor
+      --data @case-management/goal.ttl http://localhost:8080/ldp/Case
 ```
 * **Data (goal.ttl)**
 ```
-@prefix hslynk: <http://hslynk.com/ontologies/case-management/> .
+@prefix case-management: <http://hslynk.com/ontologies/case-management/> .
 @prefix dct:  <http://purl.org/dc/terms/> .
 
-<> a hslynk:Goal ;
+<> a case-management:Goal ;
     dct:title "Hire people with Case Management skills."^^xsd:string .
 ```
 Great! We can continue by adding a plan to our goal.
