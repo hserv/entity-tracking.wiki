@@ -192,7 +192,7 @@ parent:Case a <https://raw.githubusercontent.com/hserv/entity-tracking/master/ca
 
 ```
 
-That is exactly what we were looking for, but I want also to see what content our logo has. Easy, we can also read non-RDF resources (LDP-NR) in the same way. For example:
+That is exactly what we were looking for, but I want also to see what content our utility bill image has. Easy, we can also read non-RDF resources (LDP-NR) in the same way. For example:
 ```
 curl -I http://devinternal.hslynk.com:20901/ldp/Case/ed-smith-utility-bill.png
 ```
@@ -213,9 +213,9 @@ Content-Type: image/png
 Content-Length: 0
 Date: Sun, 05 Aug 2018 21:13:17 GMT
 ```
-As expected, we can see that our logo has a non resource (LDR-NR) type. It also has a content-length zero since we didn't store any RDF.
+As expected, we can see that our utility bill image has a non resource (LDR-NR) type. It also has a content-length zero since we didn't store any RDF.
 
-Additionally, if we take a look to our Case again, we can see that LDP added a `ldp:contains` property to our logo. This is because Marmotta cross-references an LDP-NR with its associated LDP-RS using `meta` and `content` links.
+Additionally, if we take a look to our Case again, we can see that LDP added a `ldp:contains` property to our utility bill image. This is because Marmotta cross-references an LDP-NR with its associated LDP-RS using `meta` and `content` links.
 ```
 curl -i -H "Accept: text/turtle" http://devinternal.hslynk.com:20901/ldp/Case
 ```
@@ -268,7 +268,7 @@ So now, let's add our utility bill to the case. To do so, we are going to use th
 @prefix foaf: <http://xmlns.com/foaf/0.1/> .
 
 <> a case-management:Case ;
-    foaf:depiction <Case/hslynk-logo.png>;
+    foaf:depiction <Case/ed-smith-utility-bill.png>;
     dct:title "Housing case for Ed Smith."^^xsd:string .
 ```
 
@@ -276,7 +276,7 @@ After doing a `HTTP GET` to our Case, we see that our `ETag` is the number 15335
 ```
 curl -iX PUT -H "Content-Type: text/turtle" \
      -H 'If-Match: W/"1533503038000"' \
-     -d @case-management/case_with_logo.ttl http://devinternal.hslynk.com:20901/ldp/Case
+     -d @case-management/case_with_ed-smith-utility-bill.ttl http://devinternal.hslynk.com:20901/ldp/Case
 ```
 
 * **Result**
@@ -293,7 +293,7 @@ Link: <http://www.w3.org/ns/ldp#BasicContainer>; rel="type"
 Content-Length: 0
 Date: Sun, 05 Aug 2018 21:36:47 GMT
 ```
-If we see our contractor (see read section), we see that our logo has being added using `foaf` ontology.
+If we see our contractor (see read section), we see that our utility bill image has being added using `foaf` ontology.
 ```
 @prefix ldp: <http://www.w3.org/ns/ldp#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
@@ -308,9 +308,9 @@ parent:Case a ldp:Resource , ldp:RDFSource , ldp:Container , ldp:BasicContainer 
 	ldp:interactionModel ldp:Container ;
 	dcterms:created "2018-08-05T15:50:51.000-05:00"^^xsd:dateTime ;
 	dcterms:modified "2018-08-05T16:36:47.000-05:00"^^xsd:dateTime ;
-	ldp:contains child:hslynk-logo.png ;
+	ldp:contains child:ed-smith-utility-bill.png ;
 	a <https://raw.githubusercontent.com/hserv/entity-tracking/master/case-management-ontology/case-management.ttl#Case> ;
-	<http://xmlns.com/foaf/0.1/depiction> child:hslynk-logo.png ;
+	<http://xmlns.com/foaf/0.1/depiction> child:ed-smith-utility-bill.png ;
 	dcterms:title "Housing case for Ed Smith."^^xsd:string .
 ```
 
