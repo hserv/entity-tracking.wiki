@@ -261,7 +261,7 @@ parent:Case a ldp:Resource , ldp:RDFSource , ldp:Container , ldp:BasicContainer 
 In order to update a resource, we need the *`ETag`* number of a resource. The `ETag` number is returned in the headers while reading or inserting a resource (_go ahead and look for the `Etag` header in the above results_). We use the `ETag` number with the `If-Match` header to update our resource.
 
 So now, let's add our utility bill to the case. To do so, we are going to use the `foaf:depiction` property. 
-* **Data** (`hs/case_with_utility_bill.ttl`)
+* **Data** (`case-management/case_with_utility_bill.ttl`)
 ```
 @prefix case-management: <https://raw.githubusercontent.com/hserv/entity-tracking/master/case-management-ontology/case-management.ttl#> .
 @prefix dct:  <http://purl.org/dc/terms/> .
@@ -293,7 +293,7 @@ Link: <http://www.w3.org/ns/ldp#BasicContainer>; rel="type"
 Content-Length: 0
 Date: Sun, 05 Aug 2018 21:36:47 GMT
 ```
-If we see our contractor (see read section), we see that our utility bill image has being added using `foaf` ontology.
+If we see our Case (see read section), we see that our utility bill image has being added using `foaf` ontology.
 ```
 @prefix ldp: <http://www.w3.org/ns/ldp#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
@@ -368,7 +368,7 @@ Date: Sun, 05 Aug 2018 21:51:08 GMT
 
 Back to our example, let's suppose we want to replace the title of our Case. This action can be split into two RDF-patch operations. Delete the old title triple and add a new one with the correct title. So, in the file `case_edit.rdfp`, we delete (`D`) the triple with the title `Housing case for Ed Smith.`, and add the triple with the title `Housing case for Ed Smith. This is some more text added to the title.`.
 
-* **Data** (`hs/case_edit.rdfp`)
+* **Data** (`case-management/case_edit.rdfp`)
 ```
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 @prefix case-management: <https://raw.githubusercontent.com/hserv/entity-tracking/master/case-management-ontology/case-management.ttl#> .
@@ -412,7 +412,7 @@ curl -iX POST \
       -H "Slug: Skills" \
       --data @case-management/goal.ttl http://devinternal.hslynk.com:20901/ldp/Case
 ```
-* **Data (goal.ttl)**
+* **Data (case-management/goal.ttl)**
 ```
 @prefix case-management: <https://raw.githubusercontent.com/hserv/entity-tracking/master/case-management-ontology/case-management.ttl#> .
 @prefix dct:  <http://purl.org/dc/terms/> .
@@ -428,7 +428,7 @@ curl -iX POST \
       -H "Slug: Plan" \
       --data @case-management/plan.ttl http://devinternal.hslynk.com:20901/ldp/Case/Skills
 ```
-* **Data (plan.ttl)**
+* **Data (case-management/plan.ttl)**
 ```
 @prefix case-management: <https://raw.githubusercontent.com/hserv/entity-tracking/master/case-management-ontology/case-management.ttl#> .
 @prefix dct:  <http://purl.org/dc/terms/> .
@@ -442,9 +442,9 @@ Finally, we will add a milestone to our plan.
 curl -iX POST \
       -H "Content-Type: text/turtle" \
       -H "Slug: Milestone" \
-      --data @case-management/plan.ttl http://devinternal.hslynk.com:20901/ldp/Case/Skills/Plan
+      --data @case-management/milestone.ttl http://devinternal.hslynk.com:20901/ldp/Case/Skills/Plan
 ```
-* **Data (milestone.ttl)**
+* **Data (case-management/milestone.ttl)**
 ```
 @prefix case-management: <https://raw.githubusercontent.com/hserv/entity-tracking/master/case-management-ontology/case-management.ttl#> .
 @prefix dct:  <http://purl.org/dc/terms/> .
@@ -457,7 +457,7 @@ Great, we have used our Case Management ontology sucessfully!
 # Using the Service Transactions Ontology
 In order to continue with the LDP explanation, we are going to make use of the [Service Transactions Ontology](http://www.visualdataweb.de/webvowl/#iri=https://raw.githubusercontent.com/hserv/entity-tracking/master/service_transaction_ontology/service_transaction.ttl). Let’s first define our LDP containers.
 
-_In this tutorial we will create three containers based on the main classes of the ontology, however, in a real application scenario, the number and granularity of the containers should be analyzed more consciously._
+_In this tutorial we will create three containers based on the main classes of the ontology, however, in a real application scenario, the number, and granularity of the containers should be analyzed more consciously._
 
 ## ServiceTransaction
 This container handles the information of ServiceTransactions, referrals, services and siteServices. The base URI for this container is `devinternal.hslynk.com:20901/ldp/serviceTransaction`.
@@ -467,9 +467,9 @@ In order to create the container, we execute the following request.
 curl -iX POST \
   	-H "Content-Type: text/turtle" \
   	-H "Slug: serviceTransaction" \
-  	--data @case-management/baseServiceTransaction.ttl http://devinternal.hslynk.com:20901/ldp
+  	--data @service-transaction/baseServiceTransaction.ttl http://devinternal.hslynk.com:20901/ldp
 ```
-* **Data (hs/baseServiceTransaction.ttl)**
+* **Data (service-transaction/baseServiceTransaction.ttl)**
 ```
 @prefix ldp: <http://www.w3.org/ns/ldp#> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
@@ -478,17 +478,17 @@ curl -iX POST \
 	dcterms:title "Service Transations Container" ;
 	dcterms:description "This container handles the information of ServiceTransactions, referrals, services and siteServices." .
 ```
-This operation should return a `201 Created response` meaning that the container was created sucessfully.
+This operation should return a `201 Created response` meaning that the container was created successfully.
 
-Now that the container is created we can our first ServiceTransaction record. That could be perform by adding a new resource to the container as follows:
+Now that the container is created we can our first `ServiceTransaction` record. That could be performed by adding a new resource to the container as follows:
 ```
 curl -iX POST \
   	-H "Content-Type: text/turtle" \
   	-H "Slug: st1" \
      -H 'Link: <http://www.w3.org/ns/ldp#Resource>; rel="type"' \
-  	--data @st1.ttl http://devinternal.hslynk.com:20901/ldp/serviceTransaction
+  	--data @service-transaction/st1.ttl http://devinternal.hslynk.com:20901/ldp/serviceTransaction
 ```
-* **Data (hs/st1.ttl)**:
+* **Data (service-transaction/st1.ttl)**:
 ```
 @prefix service-transaction: <https://raw.githubusercontent.com/hserv/entity-tracking/master/service-transaction-ontology/service-transaction.ttl> .
 @prefix airs: <https://raw.githubusercontent.com/airsalliance/lov/master/src/airs_vocabulary.ttl#> .
@@ -505,7 +505,7 @@ airs:ExtSiteService a airs:SiteService.
 This operation should return a `201 Created response`.
 
 Now let’s add a new ServiceTransaction record, but this time the record has a referral relationship within its information; let's call it `st2`. The content of this record is the following:
-* **Data (hs/st2.ttl)**
+* **Data (service-transaction/st2.ttl)**
 ```
 @prefix service-transaction: <https://raw.githubusercontent.com/hserv/entity-tracking/master/service-transaction-ontology/service-transaction.ttl> .
 @prefix airs: <https://raw.githubusercontent.com/airsalliance/lov/master/src/airs_vocabulary.ttl#> .
@@ -534,9 +534,9 @@ The creation process of a container for taxonomies is similar to what we have do
 curl -iX POST \
   	-H "Content-Type: text/turtle" \
   	-H "Slug: taxonomyClassification" \
-  	--data @case-management/base_taxonomy.ttl http://devinternal.hslynk.com:20901/ldp
+  	--data @service-transaction/base_taxonomy.ttl http://devinternal.hslynk.com:20901/ldp
 ```
-* **Data (hs/base_taxomomy.ttl)**
+* **Data (service-transaction/base_taxomomy.ttl)**
 ```
 @prefix ldp: <http://www.w3.org/ns/ldp#> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
@@ -551,9 +551,9 @@ curl -iX POST \
   	-H "Content-Type: text/turtle" \
   	-H "Slug: t1" \
      -H 'Link: <http://www.w3.org/ns/ldp#Resource>; rel="type"' \
-  	--data @st1.ttl http://devinternal.hslynk.com:20901/ldp/ taxonomyClassification
+  	--data @service-transaction/st1.ttl http://devinternal.hslynk.com:20901/ldp/ taxonomyClassification
 ```
-* **Data (hs/t1.ttl)**
+* **Data (service-transaction/t1.ttl)**
 ```
 @prefix service-transaction: <https://raw.githubusercontent.com/hserv/entity-tracking/master/service-transaction-ontology/service-transaction.ttl> .
 @prefix airs: <https://raw.githubusercontent.com/airsalliance/lov/master/src/airs_vocabulary.ttl#> .
@@ -565,7 +565,7 @@ curl -iX POST \
    airs:airs a airs:TaxonomyName .
 ```
 
-* **Data (hs/t2.ttl)**
+* **Data (service-transaction/t2.ttl)**
 ```
 @prefix service-transaction: <https://raw.githubusercontent.com/hserv/entity-tracking/master/service-transaction-ontology/service-transaction.ttl> .
 @prefix airs: <https://raw.githubusercontent.com/airsalliance/lov/master/src/airs_vocabulary.ttl#> .
@@ -594,9 +594,9 @@ Now we know the Etag and we can proceed to add a new relation between the `Servi
 ```
 curl -iX PATCH -H "Content-Type: application/rdf-patch" \                                     	
  	-H 'If-Match: W/"1534178607000"' \
- 	-d @addTaxonomy.rdfp http://devinternal.hslynk.com:20901/ldp/serviceTransaction/st1
+ 	-d @service-transaction/addTaxonomy.rdfp http://devinternal.hslynk.com:20901/ldp/serviceTransaction/st1
 ```
-* **Data (hs/addTaxonomy.rdfp)**
+* **Data (service-transaction/addTaxonomy.rdfp)**
 ```
 @prefix service-transaction: <https://raw.githubusercontent.com/hserv/entity-tracking/master/service-transaction-ontology/service-transaction.ttl> .
  
@@ -606,6 +606,7 @@ A <http://devinternal.hslynk.com:20901/ldp/serviceTransaction/st1> service-trans
 ## NeedIdentification
 Finally, we can create instances for our final container NeedIdentification. The base URI defined for this container is ‘devinternal.hslynk.com:20901/ldp/NeedIdentification’. And we can create the LDP container repeating the POST request described before with the next turtle file.
 
+* **Data (service-transaction/needindentification.ttl)**
 ```
 @prefix ldp: <http://www.w3.org/ns/ldp#> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
@@ -616,6 +617,8 @@ Finally, we can create instances for our final container NeedIdentification. The
 ```
 
 With the container ready we should proceed to populate it with an instance. To do so, we can POST the next turtle file to the container in a similar way to the containers described above.
+
+* **Data (service-transaction/needindentificationInfo.ttl)**
 ```
 @prefix service-transaction: <https://raw.githubusercontent.com/hserv/entity-tracking/master/service-transaction-ontology/service-transaction.ttl> .
 @prefix airs: <https://raw.githubusercontent.com/airsalliance/lov/master/src/airs_vocabulary.ttl#> .
@@ -634,7 +637,6 @@ With the container ready we should proceed to populate it with an instance. To d
    service-transaction:created "01/03/2018"^^xsd:string ;
    service-transaction:hasNeedStatusValue service-transaction:in_progress .
 ```
-
 
 Wrapping up, we have divided the `ServiceTransaction ontology` into three LDP containers which can effectively handle the resources and instances of the ontology. Moreover, the operations required for creating the containers, populate them with resources and edit them if necessary are exemplified. As a final result of the implementation of this specific case, we have deployed the following LDP APIS.
 
