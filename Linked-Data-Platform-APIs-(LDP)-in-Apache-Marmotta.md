@@ -22,9 +22,9 @@ We will use the _Case Management_ ontology and _Service Transactions_ ontology f
 ### LDP-RS
 LDP-RS is a resource that is represented as RDF only. In order to create a resource in Apache Marmotta, we could make a `POST` to the `/ldp` service. 
 
-Let's create a Case. Case is already defined in the Case Management vocabulary as follows.
+Let's create a Case. `Case` is already defined in the Case Management vocabulary, so let's create an instance.
 
-* **Data** (`https://raw.githubusercontent.com/hserv/entity-tracking/master/case-management-ontology/case-management.ttl`)
+* **Data** (`case-management/case-management.ttl`)
 ```
 @prefix case-management: <https://raw.githubusercontent.com/hserv/entity-tracking/master/case-management-ontology/case-management.ttl> .
 @prefix dct:  <http://purl.org/dc/terms/> .
