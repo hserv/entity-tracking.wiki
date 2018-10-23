@@ -10,7 +10,7 @@ The LDP functionalities live in Apache Marmotta under `/ldp`. So in order to mak
 
 This tutorial will walk you through the functionalities that Apache Marmotta provides for LDP. Also, take a look at some [examples](https://www.w3.org/TR/ldp-primer/) provided by the W3C. 
 
-> In this tutorial, you can copy and paste the data and commands, but you can [download](https://ufile.io/9u9mg) the data folder if you want.
+> In this tutorial, you can copy and paste the data and commands, but you can [download](https://drive.google.com/drive/folders/1YdCisp4r3ufUIor4V9CEDrlcHIrX9y0G?usp=sharing) the data folder if you want.
 
 We will use the _Case Management_ ontology and _Service Transactions_ ontology for the examples provided. Go ahead and take a look at the ontologies [here](https://github.com/hserv/entity-tracking/wiki).
 
