@@ -45,7 +45,7 @@ Once defined the RDF data, we tell the service that the RDF we are trying to sto
 
 > The `Slug` header suggests LDP how to create the URI for the resource. 
 
-Congrats, we have successfully created our Case. Now, the `Case` case lives under the URI `http://localhost:8080/ldp/Case`.
+Congrats, we have successfully created our Case. Now, the `Case` case lives under the URI `http://devinternal.hslynk.com:20901/ldp/Case`.
 
 * **Result**
 ```
@@ -58,7 +58,7 @@ Link: <http://www.w3.org/ns/ldp#Resource>; rel="type"
 Link: <http://www.w3.org/ns/ldp#RDFSource>; rel="type"
 Link: <http://www.w3.org/ns/ldp#Container>; rel="type"
 Link: <http://www.w3.org/ns/ldp#BasicContainer>; rel="type"
-Location: http://localhost:8080/ldp/Case
+Location: http://devinternal.hslynk.com:20901/ldp/Case
 Content-Length: 0
 Date: Sun, 05 Aug 2018 20:50:51 GMT
 ```
@@ -73,7 +73,7 @@ As before, we specify the file format and suggest a name for URI (_ed-smith-util
 ```sh
 curl -iX POST -H "Content-Type: image/png" \
      -H "Slug: Ed Smith's proof of residence" \
-     --data-binary @case-management/ed-utility-bill.png http://localhost:8080/ldp/Case
+     --data-binary @case-management/ed-utility-bill.png http://devinternal.hslynk.com:20901/ldp/Case
 ```
 That's all, we have added our utility bill image to the LDP container.
 * **Result**
@@ -134,9 +134,9 @@ Date: Sun, 05 Aug 2018 21:08:32 GMT
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
-@prefix parent: <http://localhost:8080/ldp/> .
-@prefix child: <http://localhost:8080/ldp/Case/> .
-@prefix this: <http://localhost:8080/ldp/Case#> .
+@prefix parent: <http://devinternal.hslynk.com:20901/ldp/> .
+@prefix child: <http://devinternal.hslynk.com:20901/ldp/Case/> .
+@prefix this: <http://devinternal.hslynk.com:20901/ldp/Case#> .
 
 parent:Case a ldp:Resource , ldp:RDFSource , ldp:Container , ldp:BasicContainer ;
 	ldp:interactionModel ldp:Container ;
@@ -186,7 +186,7 @@ Date: Sun, 05 Aug 2018 21:11:03 GMT
 @prefix child: <http://devinternal.hslynk.com:20901/ldp/Case/> .
 @prefix this: <http://devinternal.hslynk.com:20901/ldp/Case#> .
 
-parent:Case a <http://hslynk.com/ontologies/case-management/Case> ;
+parent:Case a <https://raw.githubusercontent.com/hserv/entity-tracking/master/case-management-ontology/case-management.ttl#Case> ;
     dcterms:title "Case."^^xsd:string .
     dct:description "A collection of plans and actions to serve a client." .
 
@@ -207,8 +207,8 @@ Last-Modified: Sun, 05 Aug 2018 21:03:58 GMT
 Link: <http://wiki.apache.org/marmotta/LDPImplementationReport/2014-09-16>; rel="http://www.w3.org/ns/ldp#constrainedBy"
 Link: <http://www.w3.org/ns/ldp#Resource>; rel="type"
 Link: <http://www.w3.org/ns/ldp#NonRDFSource>; rel="type"
-Link: <http://devinternal.hslynk.com:20901/ldp/Contractor/ed-smith-utility-bill>; rel="describedby"
-Link: <http://devinternal.hslynk.com:20901/ldp/Contractor/ed-smith-utility-bill>; rel="meta"
+Link: <http://devinternal.hslynk.com:20901/ldp/Case/ed-smith-utility-bill>; rel="describedby"
+Link: <http://devinternal.hslynk.com:20901/ldp/Case/ed-smith-utility-bill>; rel="meta"
 Content-Type: image/png
 Content-Length: 0
 Date: Sun, 05 Aug 2018 21:13:17 GMT
@@ -246,12 +246,12 @@ Date: Sun, 05 Aug 2018 21:23:18 GMT
 @prefix child: <http://devinternal.hslynk.com:20901/ldp/Case/> .
 @prefix this: <http://devinternal.hslynk.com:20901/ldp/Case#> .
 
-parent:Contractor a ldp:Resource , ldp:RDFSource , ldp:Container , ldp:BasicContainer ;
+parent:Case a ldp:Resource , ldp:RDFSource , ldp:Container , ldp:BasicContainer ;
 	ldp:interactionModel ldp:Container ;
 	dcterms:created "2018-08-05T15:50:51.000-05:00"^^xsd:dateTime ;
 	dcterms:modified "2018-08-05T16:03:58.000-05:00"^^xsd:dateTime ;
 	ldp:contains child:ed-smith-utility-bill.png ;
-	a <http://hslynk.com/ontologies/case-management/Case> ;
+	a <https://raw.githubusercontent.com/hserv/entity-tracking/master/case-management-ontology/case-management.ttl#Case> ;
 	dcterms:title "Case."^^xsd:string .
         dct:description "A collection of plans and actions to serve a client." .
 
@@ -263,20 +263,20 @@ In order to update a resource, we need the *`ETag`* number of a resource. The `E
 So now, let's add our utility bill to the case. To do so, we are going to use the `foaf:depiction` property. 
 * **Data** (`hs/case_with_utility_bill.ttl`)
 ```
-@prefix case-management: <http://hslynk.com/ontologies/case-management/> .
+@prefix case-management: <https://raw.githubusercontent.com/hserv/entity-tracking/master/case-management-ontology/case-management.ttl#> .
 @prefix dct:  <http://purl.org/dc/terms/> .
 @prefix foaf: <http://xmlns.com/foaf/0.1/> .
 
 <> a case-management:Case ;
-    foaf:depiction <Contractor/hslynk-logo.png>;
-    dct:title "Contract personal with the skills for Case Management."^^xsd:string .
+    foaf:depiction <Case/hslynk-logo.png>;
+    dct:title "Housing case for Ed Smith."^^xsd:string .
 ```
 
-After doing a `HTTP GET` to our Contractor, we see that our `ETag` is the number 1533503038000. So, we update our case using the header `If-Match`.
+After doing a `HTTP GET` to our Case, we see that our `ETag` is the number 1533503038000. So, we update our case using the header `If-Match`.
 ```
 curl -iX PUT -H "Content-Type: text/turtle" \
      -H 'If-Match: W/"1533503038000"' \
-     -d @hs/case_with_logo.ttl http://localhost:8080/ldp/Contractor
+     -d @case-management/case_with_logo.ttl http://devinternal.hslynk.com:20901/ldp/Case
 ```
 
 * **Result**
@@ -300,24 +300,24 @@ If we see our contractor (see read section), we see that our logo has being adde
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
-@prefix parent: <http://localhost:8080/ldp/> .
-@prefix child: <http://localhost:8080/ldp/Contractor/> .
-@prefix this: <http://localhost:8080/ldp/Contractor#> .
+@prefix parent: <http://devinternal.hslynk.com:20901/ldp/> .
+@prefix child: <http://devinternal.hslynk.com:20901/ldp/Case/> .
+@prefix this: <http://devinternal.hslynk.com:20901/ldp/Case#> .
 
-parent:Contractor a ldp:Resource , ldp:RDFSource , ldp:Container , ldp:BasicContainer ;
+parent:Case a ldp:Resource , ldp:RDFSource , ldp:Container , ldp:BasicContainer ;
 	ldp:interactionModel ldp:Container ;
 	dcterms:created "2018-08-05T15:50:51.000-05:00"^^xsd:dateTime ;
 	dcterms:modified "2018-08-05T16:36:47.000-05:00"^^xsd:dateTime ;
 	ldp:contains child:hslynk-logo.png ;
-	a <http://hslynk.com/ontologies/case-management/Case> ;
+	a <https://raw.githubusercontent.com/hserv/entity-tracking/master/case-management-ontology/case-management.ttl#Case> ;
 	<http://xmlns.com/foaf/0.1/depiction> child:hslynk-logo.png ;
-	dcterms:title "Contract personal with the skills for Case Management."^^xsd:string .
+	dcterms:title "Housing case for Ed Smith."^^xsd:string .
 ```
 
 ## Delete
 In order to delete a container, we just need the container identifier (URI) which might be constructed with the `Slug` header (see the _Create_ section). 
 ```
-curl -iX DELETE http://localhost:8080/ldp/Contractor
+curl -iX DELETE http://devinternal.hslynk.com:20901/ldp/Case
 ```
 * **Result**
 ```
@@ -340,7 +340,7 @@ Date: Wed, 25 Jul 2018 04:15:04 GMT
 ## Head
 The head method can be used in order to obtain basic information from the container such as supported `HTTP methods`, `Etag` header, and accepted mime types. This information is also returned in the `GET` requests.
 ```
-curl --head HEAD http://localhost:8080/ldp/Contractor
+curl --head HEAD http://devinternal.hslynk.com:20901/ldp/Case
 ```
 
 * **Result**
@@ -366,26 +366,26 @@ Date: Sun, 05 Aug 2018 21:51:08 GMT
 
 `PATCH` requires the header `Accept-Patch` in order to define the format file to be used in the request. Currently, Apache Marmotta only supports RDF-patch (`MIME Type: application/rdf-patch`). A complete description of this file format, its syntaxis and features can be accessed on the working draft of its [specification](https://afs.github.io/rdf-patch/).
 
-Back to our example, let's suppose we want to replace the title of our Case. This action can be split into two RDF-patch operations. Delete the old title triple and add a new one with the correct title. So, in the file `case_edit.rdfp`, we delete (`D`) the triple with the title `Contract personal with the skills for Case Management.`, and add the triple with the title `Contract personal with the skills for Case Management. This is a primordial task.`.
+Back to our example, let's suppose we want to replace the title of our Case. This action can be split into two RDF-patch operations. Delete the old title triple and add a new one with the correct title. So, in the file `case_edit.rdfp`, we delete (`D`) the triple with the title `Housing case for Ed Smith.`, and add the triple with the title `Housing case for Ed Smith. This is some more text added to the title.`.
 
 * **Data** (`hs/case_edit.rdfp`)
 ```
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
-@prefix case-management: <http://hslynk.com/ontologies/case-management/> .
+@prefix case-management: <https://raw.githubusercontent.com/hserv/entity-tracking/master/case-management-ontology/case-management.ttl#> .
 @prefix dct:  <http://purl.org/dc/terms/> .
 @prefix foaf: <http://xmlns.com/foaf/0.1/> .
 
-D <http://localhost:8080/ldp/Contractor> dct:title "Contract personal with the skills for Case Management."^^xsd:string .
-A <http://localhost:8080/ldp/Contractor> dct:title "Contract personal with the skills for Case Management. This is a primordial task."^^xsd:string .
+D <http://devinternal.hslynk.com:20901/ldp/Case> dct:title "Housing case for Ed Smith."^^xsd:string .
+A <http://devinternal.hslynk.com:20901/ldp/Case> dct:title "Housing case for Ed Smith. This is some more text added to the title."^^xsd:string .
 ```
 And to update the title triple in the Marmotta triplestore, we just have to look for the `ETag` (e.g. `ETag` = `1534114207000`) number and send a `PATCH` request as follows:
 ```
 curl -iX PATCH -H "Content-Type: application/rdf-patch" \                                         
      -H 'If-Match: W/"1534114207000"' \
-     -d @hs/case_edit.rdfp http://localhost:8080/ldp/Contractor
+     -d @case-management/case_edit.rdfp http://devinternal.hslynk.com:20901/ldp/Case
 ```
 
-And that's all, we have updated our Contractor case title, and we will get a response as follows:
+And that's all, we have updated our Case case title, and we will get a response as follows:
 * **Result**
 ```
 HTTP/1.1 204 No Content
@@ -404,17 +404,17 @@ Date: Sun, 12 Aug 2018 23:00:11 GMT
 
 
 # Using the Case Management Ontology
-Okay, we have created a Case Contractor using our [Case Management Ontology](http://www.visualdataweb.de/webvowl/#iri=https://raw.githubusercontent.com/hserv/entity-tracking/master/case-management-ontology/case-management.ttl), but wait a minute we can have goals, plans, or milestones. So let's start by setting a goal for our case now that we are experts on LDP.
+Okay, we have created a Case using our [Case Management Ontology](http://www.visualdataweb.de/webvowl/#iri=https://raw.githubusercontent.com/hserv/entity-tracking/master/case-management-ontology/case-management.ttl), but wait a minute we can have goals, plans, or milestones. So let's start by setting a goal for our case now that we are experts on LDP.
 
 ```
 curl -iX POST \
       -H "Content-Type: text/turtle" \
       -H "Slug: Skills" \
-      --data @case-management/goal.ttl http://localhost:8080/ldp/Case
+      --data @case-management/goal.ttl http://devinternal.hslynk.com:20901/ldp/Case
 ```
 * **Data (goal.ttl)**
 ```
-@prefix case-management: <http://hslynk.com/ontologies/case-management/> .
+@prefix case-management: <https://raw.githubusercontent.com/hserv/entity-tracking/master/case-management-ontology/case-management.ttl#> .
 @prefix dct:  <http://purl.org/dc/terms/> .
 
 <> a case-management:Goal ;
@@ -426,14 +426,14 @@ Great! We can continue by adding a plan to our goal.
 curl -iX POST \
       -H "Content-Type: text/turtle" \
       -H "Slug: Plan" \
-      --data @hs/plan.ttl http://localhost:8080/ldp/Contractor/Skills
+      --data @case-management/plan.ttl http://devinternal.hslynk.com:20901/ldp/Case/Skills
 ```
 * **Data (plan.ttl)**
 ```
-@prefix hslynk: <http://hslynk.com/ontologies/case-management/> .
+@prefix case-management: <https://raw.githubusercontent.com/hserv/entity-tracking/master/case-management-ontology/case-management.ttl#> .
 @prefix dct:  <http://purl.org/dc/terms/> .
 
-<> a hslynk:Plan ;
+<> a case-management:Plan ;
     dct:title "Organize meetings to interview aspirants."^^xsd:string .
 ```
 
@@ -442,17 +442,17 @@ Finally, we will add a milestone to our plan.
 curl -iX POST \
       -H "Content-Type: text/turtle" \
       -H "Slug: Milestone" \
-      --data @hs/plan.ttl http://localhost:8080/ldp/Contractor/Skills/Plan
+      --data @case-management/plan.ttl http://devinternal.hslynk.com:20901/ldp/Case/Skills/Plan
 ```
 * **Data (milestone.ttl)**
 ```
-@prefix hslynk: <http://hslynk.com/ontologies/case-management/> .
+@prefix case-management: <https://raw.githubusercontent.com/hserv/entity-tracking/master/case-management-ontology/case-management.ttl#> .
 @prefix dct:  <http://purl.org/dc/terms/> .
 
-<> a hslynk:Milestone ;
-    dct:title "Inform interviewee about the hiring process."^^xsd:string .
+<> a case-management:Milestone ;
+    dct:title "Have eligibility determined."^^xsd:string .
 ```
-Great, we have used our Services Management ontology sucessfully! 
+Great, we have used our Case Management ontology sucessfully! 
 
 # Using the Service Transactions Ontology
 In order to continue with the LDP explanation, we are going to make use of the [Service Transactions Ontology](http://www.visualdataweb.de/webvowl/#iri=https://raw.githubusercontent.com/hserv/entity-tracking/master/service_transaction_ontology/service_transaction.ttl). Let’s first define our LDP containers.
@@ -460,14 +460,14 @@ In order to continue with the LDP explanation, we are going to make use of the [
 _In this tutorial we will create three containers based on the main classes of the ontology, however, in a real application scenario, the number and granularity of the containers should be analyzed more consciously._
 
 ## ServiceTransaction
-This container handles the information of ServiceTransactions, referrals, services and siteServices. The base URI for this container is `localhost:8080/ldp/serviceTransaction`.
+This container handles the information of ServiceTransactions, referrals, services and siteServices. The base URI for this container is `devinternal.hslynk.com:20901/ldp/serviceTransaction`.
 
 In order to create the container, we execute the following request.
 ```
 curl -iX POST \
   	-H "Content-Type: text/turtle" \
   	-H "Slug: serviceTransaction" \
-  	--data @hs/baseServiceTransaction.ttl http://localhost:8080/ldp
+  	--data @case-management/baseServiceTransaction.ttl http://devinternal.hslynk.com:20901/ldp
 ```
 * **Data (hs/baseServiceTransaction.ttl)**
 ```
@@ -486,55 +486,55 @@ curl -iX POST \
   	-H "Content-Type: text/turtle" \
   	-H "Slug: st1" \
      -H 'Link: <http://www.w3.org/ns/ldp#Resource>; rel="type"' \
-  	--data @st1.ttl http://localhost:8080/ldp/serviceTransaction
+  	--data @st1.ttl http://devinternal.hslynk.com:20901/ldp/serviceTransaction
 ```
 * **Data (hs/st1.ttl)**:
 ```
-@prefix hslynk: <http://hslynk.com/ontologies/service_transaction#> .
-@prefix ext: <http://external.org/ontologies/mock#> .
+@prefix service-transaction: <https://raw.githubusercontent.com/hserv/entity-tracking/master/service-transaction-ontology/service-transaction.ttl> .
+@prefix airs: <https://raw.githubusercontent.com/airsalliance/lov/master/src/airs_vocabulary.ttl#> .
  
-<> a hsst:ServiceTransaction ;
-hslynk:dateProvided "2004-04-12T13:20:00-05:00"^^xsd:dateTimeStamp ;
-hslynk:created "2005-04-12T13:20:00-05:00"^^xsd:dateTimeStamp ;
-hslynk:dataCollectionStage "Stage A"^^xsd:string ;
-hslynk:userID "U001"^^xsd:string ;
-hslynk:providedBy ext:ExtSiteService .
+<> a service-transaction:ServiceTransaction ;
+service-transaction:dateProvided "2004-04-12T13:20:00-05:00"^^xsd:dateTimeStamp ;
+service-transaction:created "2005-04-12T13:20:00-05:00"^^xsd:dateTimeStamp ;
+service-transaction:dataCollectionStage "Stage A"^^xsd:string ;
+service-transaction:userID "U001"^^xsd:string ;
+service-transaction:providedBy airs:ExtSiteService .
  
-ext:ExtSiteService a hslynk:SiteService.
+airs:ExtSiteService a airs:SiteService.
 ```
 This operation should return a `201 Created response`.
 
 Now let’s add a new ServiceTransaction record, but this time the record has a referral relationship within its information; let's call it `st2`. The content of this record is the following:
 * **Data (hs/st2.ttl)**
 ```
-@prefix hslynk: <http://hslynk.com/ontologies/service_transaction#> .
-@prefix ext: <http://external.org/ontologies/mock#> .
+@prefix service-transaction: <https://raw.githubusercontent.com/hserv/entity-tracking/master/service-transaction-ontology/service-transaction.ttl> .
+@prefix airs: <https://raw.githubusercontent.com/airsalliance/lov/master/src/airs_vocabulary.ttl#> .
  
-<> a hslynk:ServiceTransaction ;
-   hslynk:dateProvided "2004-08-12T13:20:00-05:00"^^xsd:dateTimeStamp ;
-   hslynk:created "2007-09-12T13:20:00-05:00"^^xsd:dateTimeStamp ;
-   hslynk:dataCollectionStage "Stage C"^^xsd:string ;
-   hslynk:userID "U002"^^xsd:string ;
-   hslynk:hasReferral hsst:referra01 .
+<> a service-transaction:ServiceTransaction ;
+   service-transaction:dateProvided "2004-08-12T13:20:00-05:00"^^xsd:dateTimeStamp ;
+   service-transaction:created "2007-09-12T13:20:00-05:00"^^xsd:dateTimeStamp ;
+   service-transaction:dataCollectionStage "Stage C"^^xsd:string ;
+   service-transaction:userID "U002"^^xsd:string ;
+   service-transaction:hasReferral service-transaction:referra01 .
  
-   hslynk:referra01 a hsst:Referral ;
-   hslynk:dataCollectionStage "Stage B"^^xsd:string ;
-   hslynk:referredTo ext:service01;
-   hslynk:referredTo ext:siteService01 .
+   service-transaction:referra01 a service-transaction:Referral ;
+   service-transaction:dataCollectionStage "Stage B"^^xsd:string ;
+   service-transaction:referredTo airs:service01;
+   service-transaction:referredTo airs:siteService01 .
  
-   ext:siteService01 a hslynk:SiteService .
-   ext:service01 a hslynk:Service .
+   airs:siteService01 a airs:SiteService .
+   airs:service01 a airs:Service .
 ```
 
 But wait a minute we forgot about Taxonomies, they are part of the information of a `ServiceTransaction`. No panic, we can create some resources for taxonomies on its container and then edit our `ServiceTransaction` records in order to add proper relations.
 
 ## TaxonomyClass
-The creation process of a container for taxonomies is similar to what we have done before, except that the container will have the following base URI `localhost:8080/ldp/taxonomyClassification`.
+The creation process of a container for taxonomies is similar to what we have done before, except that the container will have the following base URI `devinternal.hslynk.com:20901/ldp/taxonomyClassification`.
 ```
 curl -iX POST \
   	-H "Content-Type: text/turtle" \
   	-H "Slug: taxonomyClassification" \
-  	--data @hs/base_taxonomy.ttl http://localhost:8080/ldp
+  	--data @case-management/base_taxonomy.ttl http://devinternal.hslynk.com:20901/ldp
 ```
 * **Data (hs/base_taxomomy.ttl)**
 ```
@@ -551,32 +551,32 @@ curl -iX POST \
   	-H "Content-Type: text/turtle" \
   	-H "Slug: t1" \
      -H 'Link: <http://www.w3.org/ns/ldp#Resource>; rel="type"' \
-  	--data @st1.ttl http://localhost:8080/ldp/ taxonomyClassification
+  	--data @st1.ttl http://devinternal.hslynk.com:20901/ldp/ taxonomyClassification
 ```
 * **Data (hs/t1.ttl)**
 ```
-@prefix hslynk: <http://hslynk.com/ontologies/service_transaction#> .
-@prefix ext: <http://external.org/ontologies/mock#> .
+@prefix service-transaction: <https://raw.githubusercontent.com/hserv/entity-tracking/master/service-transaction-ontology/service-transaction.ttl> .
+@prefix airs: <https://raw.githubusercontent.com/airsalliance/lov/master/src/airs_vocabulary.ttl#> .
  
-<> a hslynk:TaxonomyClassification;
-   hslynk:taxonomyValue "Value 1"^^xsd:string ;
-   hslynk:hasTaxonomyName hsst:airs .
+<> a airs:TaxonomyClassification;
+   airs:taxonomyValue "Value 1"^^xsd:string ;
+   airs:hasTaxonomyName service-transaction:airs .
  
-   hslynk:airs a hslynk:TaxonomyName .
+   airs:airs a airs:TaxonomyName .
 ```
 
 * **Data (hs/t2.ttl)**
 ```
-@prefix hslynk: <http://hslynk.com/ontologies/service_transaction#> .
-@prefix ext: <http://external.org/ontologies/mock#> .
+@prefix service-transaction: <https://raw.githubusercontent.com/hserv/entity-tracking/master/service-transaction-ontology/service-transaction.ttl> .
+@prefix airs: <https://raw.githubusercontent.com/airsalliance/lov/master/src/airs_vocabulary.ttl#> .
  
-<> a hslynk:TaxonomyClassification;
-   hslynk:taxonomyValue "Value 2"^^xsd:string ;
-   hslynk:hasTaxonomyName hslynk:open_eligibility .
+<> a service-transaction:TaxonomyClassification;
+   service-transaction:taxonomyValue "Value 2"^^xsd:string ;
+   airs:hasTaxonomyName airs:open_eligibility .
  
-   hslynk:open_eligibility a hslynk:TaxonomyName .
+   airs:open_eligibility a airs:TaxonomyName .
 ```
-Back to the `ServiceTransaction` container, we have to add a taxonomy to our instances. In order to modify the resources, we can use a `PATCH` requests. Let’s begin by completing the information of our first `ServiceTransaction` (`http://localhost:8080/ldp/serviceTransaction/st1`). But first, we need to know its `Etag` value in order to execute the `PATCH`. To obtain that value we can simply run an HTTP HEAD on the URI which should give us a response similar to this.
+Back to the `ServiceTransaction` container, we have to add a taxonomy to our instances. In order to modify the resources, we can use a `PATCH` requests. Let’s begin by completing the information of our first `ServiceTransaction` (`http://devinternal.hslynk.com:20901/ldp/serviceTransaction/st1`). But first, we need to know its `Etag` value in order to execute the `PATCH`. To obtain that value we can simply run an HTTP HEAD on the URI which should give us a response similar to this.
 ```
 Accept-Patch:  application/rdf-patch
 Allow:  PATCH, GET, DELETE, OPTIONS, PUT, HEAD
@@ -590,21 +590,21 @@ Last-Modified:  Mon, 13 Aug 2018 16:43:27 GMT
 Link:  <http://wiki.apache.org/marmotta/LDPImplementationReport/2014-09-16>; rel="http://www.w3.org/ns/ldp#constrainedBy", <http://www.w3.org/ns/ldp#Resource>; rel="type", <http://www.w3.org/ns/ldp#RDFSource>; rel="type"
 Server:  Apache Marmotta/3.4.0 (build 0)
 ```
-Now we know the Etag and we can proceed to add a new relation between the `ServiceTrasaction` and `TaxonomyClassification`.
+Now we know the Etag and we can proceed to add a new relation between the `ServiceTransaction` and `TaxonomyClassification`.
 ```
 curl -iX PATCH -H "Content-Type: application/rdf-patch" \                                     	
  	-H 'If-Match: W/"1534178607000"' \
- 	-d @addTaxonomy.rdfp http://localhost:8080/ldp/serviceTransaction/st1
+ 	-d @addTaxonomy.rdfp http://devinternal.hslynk.com:20901/ldp/serviceTransaction/st1
 ```
 * **Data (hs/addTaxonomy.rdfp)**
 ```
-@prefix hsst: <http://hslynk.com/ontologies/service_transaction#> .
+@prefix service-transaction: <https://raw.githubusercontent.com/hserv/entity-tracking/master/service-transaction-ontology/service-transaction.ttl> .
  
-A <http://localhost:8080/ldp/serviceTransaction/st1> hsst:hasTaxonomyClassification <http://localhost:8080/ldp/taxonomyClassification/t1>
+A <http://devinternal.hslynk.com:20901/ldp/serviceTransaction/st1> service-transaction:hasTaxonomyClassification <http://devinternal.hslynk.com:20901/ldp/taxonomyClassification/t1>
 ```
 
 ## NeedIdentification
-Finally, we can create instances for our final container NeedIdentification. The base URI defined for this container is ‘localhost:8080/ldp/NeedIdentification’. And we can create the LDP container repeating the POST request described before with the next turtle file.
+Finally, we can create instances for our final container NeedIdentification. The base URI defined for this container is ‘devinternal.hslynk.com:20901/ldp/NeedIdentification’. And we can create the LDP container repeating the POST request described before with the next turtle file.
 
 ```
 @prefix ldp: <http://www.w3.org/ns/ldp#> .
@@ -617,22 +617,22 @@ Finally, we can create instances for our final container NeedIdentification. The
 
 With the container ready we should proceed to populate it with an instance. To do so, we can POST the next turtle file to the container in a similar way to the containers described above.
 ```
-@prefix hslynk: <http://hslynk.com/ontologies/service_transaction#> .
-@prefix ext: <http://external.org/ontologies/mock#> .
+@prefix service-transaction: <https://raw.githubusercontent.com/hserv/entity-tracking/master/service-transaction-ontology/service-transaction.ttl> .
+@prefix airs: <https://raw.githubusercontent.com/airsalliance/lov/master/src/airs_vocabulary.ttl#> .
  
  
-<> a hslynk:NeedIdentification ;
-   hslynk:dataCollectionStage "Stage A"^^xsd:string ;
-   hslynk:userID "U001"^^xsd:string ;
-   hslynk:hasTaxonomyClassification <http://localhost:8080/ldp/taxonomyClassification/t1> ;
-   hslynk:hasServiceTransaction <http://localhost:8080/ldp/serviceTransaction/st1> ;
-   hslynk:hasNeedStatusValue hsst:in_progress .
+<> a service-transaction:NeedIdentification ;
+   service-transaction:dataCollectionStage "Stage A"^^xsd:string ;
+   service-transaction:userID "U001"^^xsd:string ;
+   service-transaction:hasTaxonomyClassification <http://devinternal.hslynk.com:20901/ldp/taxonomyClassification/t1> ;
+   service-transaction:hasServiceTransaction <http://devinternal.hslynk.com:20901/ldp/serviceTransaction/st1> ;
+   service-transaction:hasNeedStatusValue service-transaction:in_progress .
  
-   hslynk:status_ni1 a hsst:NeedStatus ;
-   hslynk:dateEffective "03/03/2018"^^xsd:string ;
-   hslynk:userID "03/03/2018"^^xsd:string ;
-   hslynk:created "01/03/2018"^^xsd:string ;
-   hslynk:hasNeedStatusValue hslynk:in_progress .
+   service-transaction:status_ni1 a service-transaction:NeedStatus ;
+   service-transaction:dateEffective "03/03/2018"^^xsd:string ;
+   service-transaction:userID "03/03/2018"^^xsd:string ;
+   service-transaction:created "01/03/2018"^^xsd:string ;
+   service-transaction:hasNeedStatusValue service-transaction:in_progress .
 ```
 
 
@@ -640,15 +640,15 @@ Wrapping up, we have divided the `ServiceTransaction ontology` into three LDP co
 
 |                       Path                      | Method |                         Description                        |
 |:-----------------------------------------------:|:------:|:----------------------------------------------------------:|
-| `localhost:8080/ldp/ serviceTransaction/{ID}`     | GET    | Obtain information related with a Service Transaction.     |
+| `devinternal.hslynk.com:20901/ldp/ serviceTransaction/{ID}`     | GET    | Obtain information related with a Service Transaction.     |
 |                                                 | DELETE | Delete a Service Transaction.                              |
 |                                                 | PATCH  | Update information of a Service Transaction.               |
 |                                                 | POST   | Add a new Service Transaction record.                      |
-| `localhost:8080/ldp/ taxonomyClassification/{ID}` | GET    | Obtain information related with a Taxonomy Classification. |
+| `devinternal.hslynk.com:20901/ldp/ taxonomyClassification/{ID}` | GET    | Obtain information related with a Taxonomy Classification. |
 |                                                 | DELETE | Delete a Taxonomy Classification.                          |
 |                                                 | PATCH  | Update information of a Taxonomy Classification.           |
 |                                                 | POST   | Add a new Taxonomy Classification record.                  |
-| `localhost:8080/ldp/ NeedIdentification/{ID}`     | GET    | Obtain information related with a NeedIdentification.      |
+| `devinternal.hslynk.com:20901/ldp/ NeedIdentification/{ID}`     | GET    | Obtain information related with a NeedIdentification.      |
 |                                                 | DELETE | Delete a NeedIdentification.                               |
 |                                                 | PATCH  | Update information of a NeedIdentification.                |
 |                                                 | POST   | Add a new NeedIdentification record.                       |
