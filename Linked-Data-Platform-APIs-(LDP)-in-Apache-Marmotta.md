@@ -6,7 +6,7 @@ LDP essentially lets you RESTfully (standard web methods) perform Create/Read/Up
   
 [Apache Marmotta 3.4.0](http://marmotta.apache.org/) supports [LDP](https://www.w3.org/TR/ldp/) (_Linked Data Platform_) with the restriction that only supports a Basic Container (_LDP-BC_). LDP writes and reads RDF using HTTP methods (i.e. _GET, POST, PUT, DELETE, etc_). In addition, LDP supports resources (_LDPR_) that contain RDF (_LDP-RS_) or non-RDF resources (_LDP-NR_) such as binary sources.
 
-The LDP functionalities live in Apache Marmotta under `/ldp`. So in order to make a request to LDP, you should use the following URL [`$MARMOTTA_URL/ldp`](https://devinternal.hslynk.com/marmotta/ldp). If you need more information, you can jump at the official [documentation](http://marmotta.apache.org/platform/ldp-module.html).
+The LDP functionalities live in Apache Marmotta under `/ldp`. So in order to make a request to LDP, you should use the following URL [`$MARMOTTA_URL/ldp`](https://devmarmotta.hslynk.com/marmotta/ldp). If you need more information, you can jump at the official [documentation](http://marmotta.apache.org/platform/ldp-module.html).
 
 This tutorial will walk you through the functionalities that Apache Marmotta provides for LDP. Also, take a look at some [examples](https://www.w3.org/TR/ldp-primer/) provided by the W3C. 
 
@@ -14,7 +14,7 @@ This tutorial will walk you through the functionalities that Apache Marmotta pro
 
 We will use the _Case Management_ ontology and _Service Transactions_ ontology for the examples provided. Go ahead and take a look at the ontologies [here](https://github.com/hserv/entity-tracking/wiki).
 
-**`$MARMOTTA_URL`:** The integration of Apache Marmotta with HSLynk is being done in `https://devinternal.hslynk.com/marmotta/` for development purposes.
+**`$MARMOTTA_URL`:** The integration of Apache Marmotta with HSLynk is being done in `https://devmarmotta.hslynk.com/marmotta/` for development purposes.
 
 # LDP Operations 
 
@@ -39,13 +39,13 @@ Once defined the RDF data, we tell the service that the RDF we are trying to sto
  curl -iX POST \
       -H "Content-Type: text/turtle" \
       -H "Slug: Case" \
-      --data @case-management/case-management.ttl https://devinternal.hslynk.com/marmotta/ldp
+      --data @case-management/case-management.ttl https://devmarmotta.hslynk.com/marmotta/ldp
 ```
 > **Note:** If the format provided in the ``Content-Type`` header is not recognized, the resource will be stored as an LDP-NR.
 
 > The `Slug` header suggests LDP how to create the URI for the resource. 
 
-Congrats, we have successfully created our Case. Now, the `Case` case lives under the URI `https://devinternal.hslynk.com/ldp/Case`.
+Congrats, we have successfully created our Case. Now, the `Case` case lives under the URI `https://devmarmotta.hslynk.com/ldp/Case`.
 
 * **Result**
 ```
@@ -58,7 +58,7 @@ Link: <http://www.w3.org/ns/ldp#Resource>; rel="type"
 Link: <http://www.w3.org/ns/ldp#RDFSource>; rel="type"
 Link: <http://www.w3.org/ns/ldp#Container>; rel="type"
 Link: <http://www.w3.org/ns/ldp#BasicContainer>; rel="type"
-Location: https://devinternal.hslynk.com/ldp/Case
+Location: https://devmarmotta.hslynk.com/ldp/Case
 Content-Length: 0
 Date: Sun, 05 Aug 2018 20:50:51 GMT
 ```
@@ -73,7 +73,7 @@ As before, we specify the file format and suggest a name for URI (_ed-smith-util
 ```sh
 curl -iX POST -H "Content-Type: image/png" \
      -H "Slug: Ed Smith's proof of residence" \
-     --data-binary @case-management/ed-utility-bill.png https://devinternal.hslynk.com/ldp/Case
+     --data-binary @case-management/ed-utility-bill.png https://devmarmotta.hslynk.com/ldp/Case
 ```
 That's all, we have added our utility bill image to the LDP container.
 * **Result**
@@ -89,8 +89,8 @@ Link: <http://www.w3.org/ns/ldp#Resource>; rel="type"
 Link: <http://www.w3.org/ns/ldp#RDFSource>; rel="type"
 Link: <http://www.w3.org/ns/ldp#Container>; rel="type"
 Link: <http://www.w3.org/ns/ldp#BasicContainer>; rel="type"
-Link: <https://devinternal.hslynk.com/ldp/Case/ed-smith-utility-bill>; rel="describedby"; anchor="https://devinternal.hslynk.com/ldp/Case/ed-smith-utility-bill.png"
-Location: https://devinternal.hslynk.com/ldp/Case/ed-smith-utility-bill.png
+Link: <https://devmarmotta.hslynk.com/ldp/Case/ed-smith-utility-bill>; rel="describedby"; anchor="https://devmarmotta.hslynk.com/ldp/Case/ed-smith-utility-bill.png"
+Location: https://devmarmotta.hslynk.com/ldp/Case/ed-smith-utility-bill.png
 Content-Length: 0
 Date: Sun, 05 Aug 2018 21:03:58 GMT
 ```
@@ -107,7 +107,7 @@ For reading the content of a resource, you can make a `HTTP GET` to the resource
 Let's read our `Case` resource.
 
 ```
-curl -i -H "Accept: text/turtle" https://devinternal.hslynk.com/ldp/Case
+curl -i -H "Accept: text/turtle" https://devmarmotta.hslynk.com/ldp/Case
 ```
 > **Note:** You need to provide a supported format in the `Accept` header.
 
@@ -134,9 +134,9 @@ Date: Sun, 05 Aug 2018 21:08:32 GMT
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
-@prefix parent: <https://devinternal.hslynk.com/ldp/> .
-@prefix child: <https://devinternal.hslynk.com/ldp/Case/> .
-@prefix this: <https://devinternal.hslynk.com/ldp/Case#> .
+@prefix parent: <https://devmarmotta.hslynk.com/ldp/> .
+@prefix child: <https://devmarmotta.hslynk.com/ldp/Case/> .
+@prefix this: <https://devmarmotta.hslynk.com/ldp/Case#> .
 
 parent:Case a ldp:Resource , ldp:RDFSource , ldp:Container , ldp:BasicContainer ;
 	ldp:interactionModel ldp:Container ;
@@ -155,7 +155,7 @@ So, now let's only retrieve the information that we need:
 ```
 curl -i -H "Accept: text/turtle" \
      -H 'Prefer: return=representation; omit="http://www.w3.org/ns/ldp#PreferMinimalContainer http://www.w3.org/ns/ldp#PreferContainment"' \
-     https://devinternal.hslynk.com/ldp/Case
+     https://devmarmotta.hslynk.com/ldp/Case
 ```
 
 * **Result**
@@ -182,9 +182,9 @@ Date: Sun, 05 Aug 2018 21:11:03 GMT
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
-@prefix parent: <https://devinternal.hslynk.com/ldp/> .
-@prefix child: <https://devinternal.hslynk.com/ldp/Case/> .
-@prefix this: <https://devinternal.hslynk.com/ldp/Case#> .
+@prefix parent: <https://devmarmotta.hslynk.com/ldp/> .
+@prefix child: <https://devmarmotta.hslynk.com/ldp/Case/> .
+@prefix this: <https://devmarmotta.hslynk.com/ldp/Case#> .
 
 parent:Case a <https://raw.githubusercontent.com/hserv/entity-tracking/master/case-management-ontology/case-management.ttl#Case> ;
     dcterms:title "Case."^^xsd:string .
@@ -194,7 +194,7 @@ parent:Case a <https://raw.githubusercontent.com/hserv/entity-tracking/master/ca
 
 That is exactly what we were looking for, but I want also to see what content our utility bill image has. Easy, we can also read non-RDF resources (LDP-NR) in the same way. For example:
 ```
-curl -I https://devinternal.hslynk.com/ldp/Case/ed-smith-utility-bill.png
+curl -I https://devmarmotta.hslynk.com/ldp/Case/ed-smith-utility-bill.png
 ```
 
 * **Result**
@@ -207,8 +207,8 @@ Last-Modified: Sun, 05 Aug 2018 21:03:58 GMT
 Link: <http://wiki.apache.org/marmotta/LDPImplementationReport/2014-09-16>; rel="http://www.w3.org/ns/ldp#constrainedBy"
 Link: <http://www.w3.org/ns/ldp#Resource>; rel="type"
 Link: <http://www.w3.org/ns/ldp#NonRDFSource>; rel="type"
-Link: <https://devinternal.hslynk.com/ldp/Case/ed-smith-utility-bill>; rel="describedby"
-Link: <https://devinternal.hslynk.com/ldp/Case/ed-smith-utility-bill>; rel="meta"
+Link: <https://devmarmotta.hslynk.com/ldp/Case/ed-smith-utility-bill>; rel="describedby"
+Link: <https://devmarmotta.hslynk.com/ldp/Case/ed-smith-utility-bill>; rel="meta"
 Content-Type: image/png
 Content-Length: 0
 Date: Sun, 05 Aug 2018 21:13:17 GMT
@@ -217,7 +217,7 @@ As expected, we can see that our utility bill image has a non resource (LDR-NR) 
 
 Additionally, if we take a look to our Case again, we can see that LDP added a `ldp:contains` property to our utility bill image. This is because Marmotta cross-references an LDP-NR with its associated LDP-RS using `meta` and `content` links.
 ```
-curl -i -H "Accept: text/turtle" https://devinternal.hslynk.com/ldp/Case
+curl -i -H "Accept: text/turtle" https://devmarmotta.hslynk.com/ldp/Case
 ```
 * **Result**
 ```
@@ -242,9 +242,9 @@ Date: Sun, 05 Aug 2018 21:23:18 GMT
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
-@prefix parent: <https://devinternal.hslynk.com/ldp/> .
-@prefix child: <https://devinternal.hslynk.com/ldp/Case/> .
-@prefix this: <https://devinternal.hslynk.com/ldp/Case#> .
+@prefix parent: <https://devmarmotta.hslynk.com/ldp/> .
+@prefix child: <https://devmarmotta.hslynk.com/ldp/Case/> .
+@prefix this: <https://devmarmotta.hslynk.com/ldp/Case#> .
 
 parent:Case a ldp:Resource , ldp:RDFSource , ldp:Container , ldp:BasicContainer ;
 	ldp:interactionModel ldp:Container ;
@@ -276,7 +276,7 @@ After doing a `HTTP GET` to our Case, we see that our `ETag` is the number 15335
 ```
 curl -iX PUT -H "Content-Type: text/turtle" \
      -H 'If-Match: W/"1533503038000"' \
-     -d @case-management/case_with_ed-smith-utility-bill.ttl https://devinternal.hslynk.com/ldp/Case
+     -d @case-management/case_with_ed-smith-utility-bill.ttl https://devmarmotta.hslynk.com/ldp/Case
 ```
 
 * **Result**
@@ -300,9 +300,9 @@ If we see our Case (see read section), we see that our utility bill image has be
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
-@prefix parent: <https://devinternal.hslynk.com/ldp/> .
-@prefix child: <https://devinternal.hslynk.com/ldp/Case/> .
-@prefix this: <https://devinternal.hslynk.com/ldp/Case#> .
+@prefix parent: <https://devmarmotta.hslynk.com/ldp/> .
+@prefix child: <https://devmarmotta.hslynk.com/ldp/Case/> .
+@prefix this: <https://devmarmotta.hslynk.com/ldp/Case#> .
 
 parent:Case a ldp:Resource , ldp:RDFSource , ldp:Container , ldp:BasicContainer ;
 	ldp:interactionModel ldp:Container ;
@@ -317,7 +317,7 @@ parent:Case a ldp:Resource , ldp:RDFSource , ldp:Container , ldp:BasicContainer 
 ## Delete
 In order to delete a container, we just need the container identifier (URI) which might be constructed with the `Slug` header (see the _Create_ section). 
 ```
-curl -iX DELETE https://devinternal.hslynk.com/ldp/Case
+curl -iX DELETE https://devmarmotta.hslynk.com/ldp/Case
 ```
 * **Result**
 ```
@@ -340,7 +340,7 @@ Date: Wed, 25 Jul 2018 04:15:04 GMT
 ## Head
 The head method can be used in order to obtain basic information from the container such as supported `HTTP methods`, `Etag` header, and accepted mime types. This information is also returned in the `GET` requests.
 ```
-curl --head HEAD https://devinternal.hslynk.com/ldp/Case
+curl --head HEAD https://devmarmotta.hslynk.com/ldp/Case
 ```
 
 * **Result**
@@ -375,14 +375,14 @@ Back to our example, let's suppose we want to replace the title of our Case. Thi
 @prefix dct:  <http://purl.org/dc/terms/> .
 @prefix foaf: <http://xmlns.com/foaf/0.1/> .
 
-D <https://devinternal.hslynk.com/ldp/Case> dct:title "Housing case for Ed Smith."^^xsd:string .
-A <https://devinternal.hslynk.com/ldp/Case> dct:title "Housing case for Ed Smith. This is some more text added to the title."^^xsd:string .
+D <https://devmarmotta.hslynk.com/ldp/Case> dct:title "Housing case for Ed Smith."^^xsd:string .
+A <https://devmarmotta.hslynk.com/ldp/Case> dct:title "Housing case for Ed Smith. This is some more text added to the title."^^xsd:string .
 ```
 And to update the title triple in the Marmotta triplestore, we just have to look for the `ETag` (e.g. `ETag` = `1534114207000`) number and send a `PATCH` request as follows:
 ```
 curl -iX PATCH -H "Content-Type: application/rdf-patch" \                                         
      -H 'If-Match: W/"1534114207000"' \
-     -d @case-management/case_edit.rdfp https://devinternal.hslynk.com/ldp/Case
+     -d @case-management/case_edit.rdfp https://devmarmotta.hslynk.com/ldp/Case
 ```
 
 And that's all, we have updated our Case case title, and we will get a response as follows:
@@ -410,7 +410,7 @@ Okay, we have created a Case using our [Case Management Ontology](http://www.vis
 curl -iX POST \
       -H "Content-Type: text/turtle" \
       -H "Slug: Skills" \
-      --data @case-management/goal.ttl https://devinternal.hslynk.com/ldp/Case
+      --data @case-management/goal.ttl https://devmarmotta.hslynk.com/ldp/Case
 ```
 * **Data (case-management/goal.ttl)**
 ```
@@ -426,7 +426,7 @@ Great! We can continue by adding a plan to our goal.
 curl -iX POST \
       -H "Content-Type: text/turtle" \
       -H "Slug: Plan" \
-      --data @case-management/plan.ttl https://devinternal.hslynk.com/ldp/Case/Skills
+      --data @case-management/plan.ttl https://devmarmotta.hslynk.com/ldp/Case/Skills
 ```
 * **Data (case-management/plan.ttl)**
 ```
@@ -442,7 +442,7 @@ Finally, we will add a milestone to our plan.
 curl -iX POST \
       -H "Content-Type: text/turtle" \
       -H "Slug: Milestone" \
-      --data @case-management/milestone.ttl https://devinternal.hslynk.com/ldp/Case/Skills/Plan
+      --data @case-management/milestone.ttl https://devmarmotta.hslynk.com/ldp/Case/Skills/Plan
 ```
 * **Data (case-management/milestone.ttl)**
 ```
@@ -467,7 +467,7 @@ In order to create the container, we execute the following request.
 curl -iX POST \
   	-H "Content-Type: text/turtle" \
   	-H "Slug: serviceTransaction" \
-  	--data @service-transaction/baseServiceTransaction.ttl https://devinternal.hslynk.com/ldp
+  	--data @service-transaction/baseServiceTransaction.ttl https://devmarmotta.hslynk.com/ldp
 ```
 * **Data (service-transaction/baseServiceTransaction.ttl)**
 ```
@@ -486,7 +486,7 @@ curl -iX POST \
   	-H "Content-Type: text/turtle" \
   	-H "Slug: st1" \
      -H 'Link: <http://www.w3.org/ns/ldp#Resource>; rel="type"' \
-  	--data @service-transaction/st1.ttl https://devinternal.hslynk.com/ldp/serviceTransaction
+  	--data @service-transaction/st1.ttl https://devmarmotta.hslynk.com/ldp/serviceTransaction
 ```
 * **Data (service-transaction/st1.ttl)**:
 ```
@@ -534,7 +534,7 @@ The creation process of a container for taxonomies is similar to what we have do
 curl -iX POST \
   	-H "Content-Type: text/turtle" \
   	-H "Slug: taxonomyClassification" \
-  	--data @service-transaction/base_taxonomy.ttl https://devinternal.hslynk.com/ldp
+  	--data @service-transaction/base_taxonomy.ttl https://devmarmotta.hslynk.com/ldp
 ```
 * **Data (service-transaction/base_taxomomy.ttl)**
 ```
@@ -551,7 +551,7 @@ curl -iX POST \
   	-H "Content-Type: text/turtle" \
   	-H "Slug: t1" \
      -H 'Link: <http://www.w3.org/ns/ldp#Resource>; rel="type"' \
-  	--data @service-transaction/st1.ttl https://devinternal.hslynk.com/ldp/ taxonomyClassification
+  	--data @service-transaction/st1.ttl https://devmarmotta.hslynk.com/ldp/ taxonomyClassification
 ```
 * **Data (service-transaction/t1.ttl)**
 ```
@@ -576,7 +576,7 @@ curl -iX POST \
  
    airs:open_eligibility a airs:TaxonomyName .
 ```
-Back to the `ServiceTransaction` container, we have to add a taxonomy to our instances. In order to modify the resources, we can use a `PATCH` requests. Let’s begin by completing the information of our first `ServiceTransaction` (`https://devinternal.hslynk.com/ldp/serviceTransaction/st1`). But first, we need to know its `Etag` value in order to execute the `PATCH`. To obtain that value we can simply run an HTTP HEAD on the URI which should give us a response similar to this.
+Back to the `ServiceTransaction` container, we have to add a taxonomy to our instances. In order to modify the resources, we can use a `PATCH` requests. Let’s begin by completing the information of our first `ServiceTransaction` (`https://devmarmotta.hslynk.com/ldp/serviceTransaction/st1`). But first, we need to know its `Etag` value in order to execute the `PATCH`. To obtain that value we can simply run an HTTP HEAD on the URI which should give us a response similar to this.
 ```
 Accept-Patch:  application/rdf-patch
 Allow:  PATCH, GET, DELETE, OPTIONS, PUT, HEAD
@@ -594,13 +594,13 @@ Now we know the Etag and we can proceed to add a new relation between the `Servi
 ```
 curl -iX PATCH -H "Content-Type: application/rdf-patch" \                                     	
  	-H 'If-Match: W/"1534178607000"' \
- 	-d @service-transaction/addTaxonomy.rdfp https://devinternal.hslynk.com/ldp/serviceTransaction/st1
+ 	-d @service-transaction/addTaxonomy.rdfp https://devmarmotta.hslynk.com/ldp/serviceTransaction/st1
 ```
 * **Data (service-transaction/addTaxonomy.rdfp)**
 ```
 @prefix service-transaction: <https://raw.githubusercontent.com/hserv/entity-tracking/master/service-transaction-ontology/service-transaction.ttl> .
  
-A <https://devinternal.hslynk.com/ldp/serviceTransaction/st1> service-transaction:hasTaxonomyClassification <https://devinternal.hslynk.com/ldp/taxonomyClassification/t1>
+A <https://devmarmotta.hslynk.com/ldp/serviceTransaction/st1> service-transaction:hasTaxonomyClassification <https://devmarmotta.hslynk.com/ldp/taxonomyClassification/t1>
 ```
 
 ## NeedIdentification
@@ -627,8 +627,8 @@ With the container ready we should proceed to populate it with an instance. To d
 <> a service-transaction:NeedIdentification ;
    service-transaction:dataCollectionStage "Stage A"^^xsd:string ;
    service-transaction:userID "U001"^^xsd:string ;
-   service-transaction:hasTaxonomyClassification <https://devinternal.hslynk.com/ldp/taxonomyClassification/t1> ;
-   service-transaction:hasServiceTransaction <https://devinternal.hslynk.com/ldp/serviceTransaction/st1> ;
+   service-transaction:hasTaxonomyClassification <https://devmarmotta.hslynk.com/ldp/taxonomyClassification/t1> ;
+   service-transaction:hasServiceTransaction <https://devmarmotta.hslynk.com/ldp/serviceTransaction/st1> ;
    service-transaction:hasNeedStatusValue service-transaction:in_progress .
  
    service-transaction:status_ni1 a service-transaction:NeedStatus ;
