@@ -1,6 +1,6 @@
 Welcome to the entity-tracking wiki!
 
-Learn about our [Linked Data for Human Services Entity Tracking](https://github.com/hserv/entity-tracking/wiki/Linked-Data-Platform-APIs-(LDP)-in-Apache-Marmotta). 
+Learn about our [Linked Data Platform using Apache Marmotta for Human Services Entity Tracking](https://github.com/hserv/entity-tracking/wiki/Linked-Data-Platform-APIs-(LDP)-in-Apache-Marmotta). 
 
 See our ontologies visualized: 
 # Case Management
