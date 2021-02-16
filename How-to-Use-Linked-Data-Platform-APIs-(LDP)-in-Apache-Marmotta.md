@@ -1,6 +1,7 @@
 # LDP in Apache Marmotta
 
-> **Note:** this describes usage of LDP protocols in the HSLynk platform to flexibly store any information.  [Another document](https://github.com/servinglynk/hslynk-open-source-docs/wiki/Apache-Marmotta-Deployment-Within-HSLynk) describes LDP's Apache Marmotta implementation within HSLynk.  
+> **Note:** this document describes usage of LDP protocols in the HSLynk platform to flexibly store any information as self-describing RDF.  *Description of LDP's Apache Marmotta implementation within HSLynk. (https://github.com/servinglynk/hslynk-open-source-docs/wiki/Apache-Marmotta-Deployment-Within-HSLynk) 
+Overview of using RDF to store any type of human services information in HSLynk: [https://github.com/servinglynk/hslynk-open-source-docs/wiki/Entity-Support-in-HSLynk](https://github.com/servinglynk/hslynk-open-source-docs/wiki/Entity-Support-in-HSLynk) 
 
 LDP essentially lets you RESTfully (standard web methods) perform Create/Read/Update/Delete (CRUD) methods on Linked Data, which is built on the RDF format. So it lets you keep and maintain a collection of Linked Data, on whatever topic you wish.
   
